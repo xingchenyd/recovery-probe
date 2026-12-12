@@ -8,3 +8,5 @@ dist/
 .venv/
 .pytest_cache/
 runs/
+.venv-study/
+.env
