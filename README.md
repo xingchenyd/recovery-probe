@@ -1,10 +1,26 @@
-# Recovery Probe · v0.2.0
+# Recovery Probe · v0.3.0
 
 **业务操作超时后，判断是否可以继续写入，并找出工具接口缺失的证据。**
 
 同一客户有两笔同款 SSD 申请 A 和 B。处理 A 时响应丢失。此时能查到一条预留，可能是同事已代办 A，也可能是同事另办的 B。两条相同的列表记录需要不同处理。本项目提供可重放的 SQLite 实验、业务终态检查、最小字段组合求解器和可选的真实 LangGraph 集成。
 
 [离线结果](evidence/index.html) · [60 组运行数据](evidence/results.json) · [证据诊断](evidence/diagnosis.json) · [成对回归数据](evidence/regression.json) · [接收端细节](RECEIVER.md) · [LangGraph 与 Salesforce](integrations/README.md)
+
+## v0.3.0 自主取证与跨 Agent 交接
+
+[下载 v0.3.0 完整包](https://github.com/xingchenyd/recovery-probe/releases/download/v0.3.0/recovery-probe-0.3.0.zip) · [实验报告](EXPERIMENT.md) · [交接命令与复现](REPRODUCE.md) · [业务场景](FIELD.md) · [逐例轨迹](recovery_probe/static/field.json)
+
+Claude 从四条记录中选择两条交接。GPT 与 DeepSeek 在 LangGraph 和 PydanticAI 中分别接手，各自决定先查什么、是否继续、何时提交。每单最多调用两个不同的业务工具。新场景涵盖馆际借阅和共享单车派工。
+
+| 固定规则 | 模型交接后规则接手 | 模型取证后规则裁决 | 完全自主 |
+|---:|---:|---:|---:|
+| 88/96 | 88/96 | **95/96** | 90/96 |
+
+自主调查后交由规则裁决，查询总次数从 164 降到 145。直接采用模型动作发生 5 次错误复用，使用相同证据的规则避开了这 5 次错误。 每个项目只有 12 个不同的合成案例。两种措辞与四种接手组合共享这些案例，未验证总体成功率。
+
+在根目录执行 `python -X utf8 -m recovery_probe.experiment` 可离线核对。解压打开 `evidence/index.html`，选择「自主取证」即可逐例对比。真实推断需显式使用 `--live`，会消耗账户额度。
+
+![Recovery Probe 自主取证实测](evidence/field-preview.png)
 
 ## v0.2.0 跨业务验证
 

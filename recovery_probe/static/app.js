@@ -27,14 +27,16 @@ function draw(){
   const n=data.scenarios.length,m=data.strategies.length;
   el('stats').innerHTML=[[n,'测试场景'],[m,'对照策略'],[data.results.length,'独立重放']].map(([x,k])=>'<div><b>'+x+'</b><small>'+k+'</small></div>').join('');
   el('howmany').textContent=String(n).padStart(2,'0');
-  for(const name of ['trace','matrix','custom','transfer'])el(name).hidden=name!==tab;
-  document.querySelector('.intro p').textContent=tab==='transfer'
+  for(const name of ['trace','matrix','custom','transfer','field'])el(name).hidden=name!==tab;
+  document.querySelector('.intro p').textContent=tab==='field'
+    ? '换一个 Agent 接手，比较有限工具预算下的决策质量。' : tab==='transfer'
     ? '查看改约与报名两类任务中，补充回执后哪些决策发生变化。' : introText;
-  document.querySelector('footer').hidden=tab==='transfer';
-  el('download').hidden=tab==='transfer'&&!transferView.available;
-  el('mode').textContent=tab==='transfer'?'冻结结果':live?'本地运行':'离线报告';
+  const frozen=tab==='field'?fieldView:tab==='transfer'?transferView:null;
+  document.querySelector('footer').hidden=Boolean(frozen);
+  el('download').hidden=Boolean(frozen&&!frozen.available);
+  el('mode').textContent=frozen?'冻结结果':live?'本地运行':'离线报告';
   document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);b.setAttribute('aria-pressed',b.dataset.tab===tab)});
-  if(tab==='transfer'){transferView.draw();return}
+  if(frozen){frozen.draw();return}
   if(tab==='matrix'){drawMatrix();return}
   if(tab==='custom'){drawCustom();return}
   const r=getRow(scenario,strategy),s=getCase(scenario);
@@ -66,11 +68,11 @@ document.addEventListener('click',e=>{
   message();draw();
   if(d.pair)el('cases').querySelector('.on').scrollIntoView({block:'nearest',inline:'center'})
 });
-el('download').onclick=()=>tab==='transfer'?transferView.download('recovery-transfer'):saveJSON(data,'recovery-results');
+el('download').onclick=()=>tab==='field'?fieldView.download('recovery-probe-field'):tab==='transfer'?transferView.download('recovery-transfer'):saveJSON(data,'recovery-results');
 el('rerun').hidden=!live;
 el('rerun').onclick=async()=>{
   const b=el('rerun');b.disabled=true;message('正在重跑本地无模型实验…');
-  try{data=await post('run');draw();message('本地重跑完成，共 '+data.results.length+' 组。跨域验证保持原有冻结结果。')}
+  try{data=await post('run');draw();message('本地重跑完成，共 '+data.results.length+' 组。跨域验证和自主取证保持原有冻结结果。')}
   catch(e){message('重跑失败 · '+e.message)}finally{b.disabled=false}
 };
 const columns=[['duplicate','重复写入'],['missed','漏办'],['merged','误合并'],['review','转人工'],['write_attempt','重试请求']];

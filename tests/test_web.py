@@ -23,7 +23,9 @@ class WebTests(unittest.TestCase):
         self.assertIn("const live=false", body)
         self.assertNotIn("/*CSS*/", body)
         self.assertNotIn("/*JS*/", body)
-        self.assertIn("v0.2.0", body)
+        self.assertIn("v0.3.0", body)
+        self.assertIn('data-tab="field"', body)
+        self.assertIn("v0.2", body)
         self.assertIn('data-tab="transfer"', body)
 
     def test_transfer_optional_and_independent(self):
@@ -49,6 +51,24 @@ class WebTests(unittest.TestCase):
                     self.assertEqual(script_data(page, "transfer-data"), report)
                     self.assertNotIn("<script>unsafe", page)
                     self.assertNotIn("/*JS*/", page)
+
+    def test_field_snapshot_is_optional_and_escaped(self):
+        local = {"nested": ["/*FIELD*/", "/*PROSE*/", "/*TRANSFER*/"]}
+        report = {"cases": [], "calls": [], "results": [],
+                  "text": "</script><script>unsafe</script>/*REPORT*//*TRANSFER*//*PROSE*/"}
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "field.json"
+            with patch("recovery_probe.web.FIELD", path):
+                for raw in (None, "{}", "[", '{"results":[],"calls":false}', '{"results":[NaN]}'):
+                    if raw is not None:
+                        path.write_text(raw, encoding="utf-8")
+                    self.assertIsNone(script_data(render(local), "field-data"))
+                path.write_text(json.dumps(report), encoding="utf-8-sig")
+                for live in (False, True):
+                    html = render(local, live)
+                    self.assertEqual(script_data(html, "field-data"), report)
+                    self.assertEqual(script_data(html, "data"), local)
+                    self.assertNotIn("<script>unsafe", html)
 
     def test_custom(self):
         case = {"id": "1", "observed": {"sku": "A"}, "expected": "write", "candidates": {}}

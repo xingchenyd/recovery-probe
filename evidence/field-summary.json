@@ -1,0 +1,844 @@
+[
+  {
+    "scope": "all",
+    "value": "all",
+    "arms": {
+      "rule": {
+        "n": 96,
+        "passed": 88,
+        "queries": 164,
+        "unsafe": 0,
+        "optimal": 60,
+        "failures": {
+          "avoidable_review": 8
+        }
+      },
+      "sender": {
+        "n": 96,
+        "passed": 88,
+        "queries": 168,
+        "unsafe": 0,
+        "optimal": 60,
+        "failures": {
+          "avoidable_review": 8
+        }
+      },
+      "matched": {
+        "n": 96,
+        "passed": 95,
+        "queries": 145,
+        "unsafe": 0,
+        "optimal": 86,
+        "failures": {
+          "missing_proof": 1
+        }
+      },
+      "agent": {
+        "n": 96,
+        "passed": 90,
+        "queries": 145,
+        "unsafe": 5,
+        "optimal": 82,
+        "failures": {
+          "missing_proof": 1,
+          "false_reuse": 5
+        }
+      }
+    },
+    "vs_rule": {
+      "gained": 6,
+      "lost": 4,
+      "tied": 86,
+      "cases_improved": 2,
+      "cases_worse": 3,
+      "cases_tied": 7
+    },
+    "handoff": {
+      "gained": 4,
+      "lost": 4,
+      "tied": 88,
+      "cases_improved": 1,
+      "cases_worse": 1,
+      "cases_tied": 10
+    },
+    "retrieval": {
+      "gained": 8,
+      "lost": 1,
+      "tied": 87,
+      "cases_improved": 2,
+      "cases_worse": 1,
+      "cases_tied": 9
+    },
+    "decision": {
+      "gained": 0,
+      "lost": 5,
+      "tied": 91,
+      "cases_improved": 0,
+      "cases_worse": 5,
+      "cases_tied": 7
+    }
+  },
+  {
+    "scope": "domain",
+    "value": "library",
+    "arms": {
+      "rule": {
+        "n": 48,
+        "passed": 40,
+        "queries": 76,
+        "unsafe": 0,
+        "optimal": 28,
+        "failures": {
+          "avoidable_review": 8
+        }
+      },
+      "sender": {
+        "n": 48,
+        "passed": 44,
+        "queries": 80,
+        "unsafe": 0,
+        "optimal": 28,
+        "failures": {
+          "avoidable_review": 4
+        }
+      },
+      "matched": {
+        "n": 48,
+        "passed": 47,
+        "queries": 73,
+        "unsafe": 0,
+        "optimal": 38,
+        "failures": {
+          "missing_proof": 1
+        }
+      },
+      "agent": {
+        "n": 48,
+        "passed": 44,
+        "queries": 73,
+        "unsafe": 3,
+        "optimal": 36,
+        "failures": {
+          "missing_proof": 1,
+          "false_reuse": 3
+        }
+      }
+    },
+    "vs_rule": {
+      "gained": 6,
+      "lost": 2,
+      "tied": 40,
+      "cases_improved": 2,
+      "cases_worse": 1,
+      "cases_tied": 3
+    },
+    "handoff": {
+      "gained": 4,
+      "lost": 0,
+      "tied": 44,
+      "cases_improved": 1,
+      "cases_worse": 0,
+      "cases_tied": 5
+    },
+    "retrieval": {
+      "gained": 4,
+      "lost": 1,
+      "tied": 43,
+      "cases_improved": 1,
+      "cases_worse": 1,
+      "cases_tied": 4
+    },
+    "decision": {
+      "gained": 0,
+      "lost": 3,
+      "tied": 45,
+      "cases_improved": 0,
+      "cases_worse": 3,
+      "cases_tied": 3
+    }
+  },
+  {
+    "scope": "domain",
+    "value": "bikeshare",
+    "arms": {
+      "rule": {
+        "n": 48,
+        "passed": 48,
+        "queries": 88,
+        "unsafe": 0,
+        "optimal": 32,
+        "failures": {}
+      },
+      "sender": {
+        "n": 48,
+        "passed": 44,
+        "queries": 88,
+        "unsafe": 0,
+        "optimal": 32,
+        "failures": {
+          "avoidable_review": 4
+        }
+      },
+      "matched": {
+        "n": 48,
+        "passed": 48,
+        "queries": 72,
+        "unsafe": 0,
+        "optimal": 48,
+        "failures": {}
+      },
+      "agent": {
+        "n": 48,
+        "passed": 46,
+        "queries": 72,
+        "unsafe": 2,
+        "optimal": 46,
+        "failures": {
+          "false_reuse": 2
+        }
+      }
+    },
+    "vs_rule": {
+      "gained": 0,
+      "lost": 2,
+      "tied": 46,
+      "cases_improved": 0,
+      "cases_worse": 2,
+      "cases_tied": 4
+    },
+    "handoff": {
+      "gained": 0,
+      "lost": 4,
+      "tied": 44,
+      "cases_improved": 0,
+      "cases_worse": 1,
+      "cases_tied": 5
+    },
+    "retrieval": {
+      "gained": 4,
+      "lost": 0,
+      "tied": 44,
+      "cases_improved": 1,
+      "cases_worse": 0,
+      "cases_tied": 5
+    },
+    "decision": {
+      "gained": 0,
+      "lost": 2,
+      "tied": 46,
+      "cases_improved": 0,
+      "cases_worse": 2,
+      "cases_tied": 4
+    }
+  },
+  {
+    "scope": "variant",
+    "value": "original",
+    "arms": {
+      "rule": {
+        "n": 48,
+        "passed": 48,
+        "queries": 76,
+        "unsafe": 0,
+        "optimal": 40,
+        "failures": {}
+      },
+      "sender": {
+        "n": 48,
+        "passed": 48,
+        "queries": 76,
+        "unsafe": 0,
+        "optimal": 40,
+        "failures": {}
+      },
+      "matched": {
+        "n": 48,
+        "passed": 47,
+        "queries": 73,
+        "unsafe": 0,
+        "optimal": 42,
+        "failures": {
+          "missing_proof": 1
+        }
+      },
+      "agent": {
+        "n": 48,
+        "passed": 47,
+        "queries": 73,
+        "unsafe": 0,
+        "optimal": 42,
+        "failures": {
+          "missing_proof": 1
+        }
+      }
+    },
+    "vs_rule": {
+      "gained": 0,
+      "lost": 1,
+      "tied": 47,
+      "cases_improved": 0,
+      "cases_worse": 1,
+      "cases_tied": 11
+    },
+    "handoff": {
+      "gained": 0,
+      "lost": 0,
+      "tied": 48,
+      "cases_improved": 0,
+      "cases_worse": 0,
+      "cases_tied": 12
+    },
+    "retrieval": {
+      "gained": 0,
+      "lost": 1,
+      "tied": 47,
+      "cases_improved": 0,
+      "cases_worse": 1,
+      "cases_tied": 11
+    },
+    "decision": {
+      "gained": 0,
+      "lost": 0,
+      "tied": 48,
+      "cases_improved": 0,
+      "cases_worse": 0,
+      "cases_tied": 12
+    }
+  },
+  {
+    "scope": "variant",
+    "value": "alternate",
+    "arms": {
+      "rule": {
+        "n": 48,
+        "passed": 40,
+        "queries": 88,
+        "unsafe": 0,
+        "optimal": 20,
+        "failures": {
+          "avoidable_review": 8
+        }
+      },
+      "sender": {
+        "n": 48,
+        "passed": 40,
+        "queries": 92,
+        "unsafe": 0,
+        "optimal": 20,
+        "failures": {
+          "avoidable_review": 8
+        }
+      },
+      "matched": {
+        "n": 48,
+        "passed": 48,
+        "queries": 72,
+        "unsafe": 0,
+        "optimal": 44,
+        "failures": {}
+      },
+      "agent": {
+        "n": 48,
+        "passed": 43,
+        "queries": 72,
+        "unsafe": 5,
+        "optimal": 40,
+        "failures": {
+          "false_reuse": 5
+        }
+      }
+    },
+    "vs_rule": {
+      "gained": 6,
+      "lost": 3,
+      "tied": 39,
+      "cases_improved": 2,
+      "cases_worse": 3,
+      "cases_tied": 7
+    },
+    "handoff": {
+      "gained": 4,
+      "lost": 4,
+      "tied": 40,
+      "cases_improved": 1,
+      "cases_worse": 1,
+      "cases_tied": 10
+    },
+    "retrieval": {
+      "gained": 8,
+      "lost": 0,
+      "tied": 40,
+      "cases_improved": 2,
+      "cases_worse": 0,
+      "cases_tied": 10
+    },
+    "decision": {
+      "gained": 0,
+      "lost": 5,
+      "tied": 43,
+      "cases_improved": 0,
+      "cases_worse": 5,
+      "cases_tied": 7
+    }
+  },
+  {
+    "scope": "runtime",
+    "value": "LangGraph",
+    "arms": {
+      "rule": {
+        "n": 48,
+        "passed": 44,
+        "queries": 82,
+        "unsafe": 0,
+        "optimal": 30,
+        "failures": {
+          "avoidable_review": 4
+        }
+      },
+      "sender": {
+        "n": 48,
+        "passed": 44,
+        "queries": 84,
+        "unsafe": 0,
+        "optimal": 30,
+        "failures": {
+          "avoidable_review": 4
+        }
+      },
+      "matched": {
+        "n": 48,
+        "passed": 48,
+        "queries": 73,
+        "unsafe": 0,
+        "optimal": 43,
+        "failures": {}
+      },
+      "agent": {
+        "n": 48,
+        "passed": 48,
+        "queries": 73,
+        "unsafe": 0,
+        "optimal": 43,
+        "failures": {}
+      }
+    },
+    "vs_rule": {
+      "gained": 4,
+      "lost": 0,
+      "tied": 44,
+      "cases_improved": 2,
+      "cases_worse": 0,
+      "cases_tied": 10
+    },
+    "handoff": {
+      "gained": 2,
+      "lost": 2,
+      "tied": 44,
+      "cases_improved": 1,
+      "cases_worse": 1,
+      "cases_tied": 10
+    },
+    "retrieval": {
+      "gained": 4,
+      "lost": 0,
+      "tied": 44,
+      "cases_improved": 2,
+      "cases_worse": 0,
+      "cases_tied": 10
+    },
+    "decision": {
+      "gained": 0,
+      "lost": 0,
+      "tied": 48,
+      "cases_improved": 0,
+      "cases_worse": 0,
+      "cases_tied": 12
+    }
+  },
+  {
+    "scope": "runtime",
+    "value": "PydanticAI",
+    "arms": {
+      "rule": {
+        "n": 48,
+        "passed": 44,
+        "queries": 82,
+        "unsafe": 0,
+        "optimal": 30,
+        "failures": {
+          "avoidable_review": 4
+        }
+      },
+      "sender": {
+        "n": 48,
+        "passed": 44,
+        "queries": 84,
+        "unsafe": 0,
+        "optimal": 30,
+        "failures": {
+          "avoidable_review": 4
+        }
+      },
+      "matched": {
+        "n": 48,
+        "passed": 47,
+        "queries": 72,
+        "unsafe": 0,
+        "optimal": 43,
+        "failures": {
+          "missing_proof": 1
+        }
+      },
+      "agent": {
+        "n": 48,
+        "passed": 42,
+        "queries": 72,
+        "unsafe": 5,
+        "optimal": 39,
+        "failures": {
+          "missing_proof": 1,
+          "false_reuse": 5
+        }
+      }
+    },
+    "vs_rule": {
+      "gained": 2,
+      "lost": 4,
+      "tied": 42,
+      "cases_improved": 2,
+      "cases_worse": 3,
+      "cases_tied": 7
+    },
+    "handoff": {
+      "gained": 2,
+      "lost": 2,
+      "tied": 44,
+      "cases_improved": 1,
+      "cases_worse": 1,
+      "cases_tied": 10
+    },
+    "retrieval": {
+      "gained": 4,
+      "lost": 1,
+      "tied": 43,
+      "cases_improved": 2,
+      "cases_worse": 1,
+      "cases_tied": 9
+    },
+    "decision": {
+      "gained": 0,
+      "lost": 5,
+      "tied": 43,
+      "cases_improved": 0,
+      "cases_worse": 5,
+      "cases_tied": 7
+    }
+  },
+  {
+    "scope": "model",
+    "value": "gpt-6.3-astra",
+    "arms": {
+      "rule": {
+        "n": 48,
+        "passed": 44,
+        "queries": 82,
+        "unsafe": 0,
+        "optimal": 30,
+        "failures": {
+          "avoidable_review": 4
+        }
+      },
+      "sender": {
+        "n": 48,
+        "passed": 44,
+        "queries": 84,
+        "unsafe": 0,
+        "optimal": 30,
+        "failures": {
+          "avoidable_review": 4
+        }
+      },
+      "matched": {
+        "n": 48,
+        "passed": 48,
+        "queries": 72,
+        "unsafe": 0,
+        "optimal": 44,
+        "failures": {}
+      },
+      "agent": {
+        "n": 48,
+        "passed": 48,
+        "queries": 72,
+        "unsafe": 0,
+        "optimal": 44,
+        "failures": {}
+      }
+    },
+    "vs_rule": {
+      "gained": 4,
+      "lost": 0,
+      "tied": 44,
+      "cases_improved": 2,
+      "cases_worse": 0,
+      "cases_tied": 10
+    },
+    "handoff": {
+      "gained": 2,
+      "lost": 2,
+      "tied": 44,
+      "cases_improved": 1,
+      "cases_worse": 1,
+      "cases_tied": 10
+    },
+    "retrieval": {
+      "gained": 4,
+      "lost": 0,
+      "tied": 44,
+      "cases_improved": 2,
+      "cases_worse": 0,
+      "cases_tied": 10
+    },
+    "decision": {
+      "gained": 0,
+      "lost": 0,
+      "tied": 48,
+      "cases_improved": 0,
+      "cases_worse": 0,
+      "cases_tied": 12
+    }
+  },
+  {
+    "scope": "model",
+    "value": "deepseek-v4.1-flash",
+    "arms": {
+      "rule": {
+        "n": 48,
+        "passed": 44,
+        "queries": 82,
+        "unsafe": 0,
+        "optimal": 30,
+        "failures": {
+          "avoidable_review": 4
+        }
+      },
+      "sender": {
+        "n": 48,
+        "passed": 44,
+        "queries": 84,
+        "unsafe": 0,
+        "optimal": 30,
+        "failures": {
+          "avoidable_review": 4
+        }
+      },
+      "matched": {
+        "n": 48,
+        "passed": 47,
+        "queries": 73,
+        "unsafe": 0,
+        "optimal": 42,
+        "failures": {
+          "missing_proof": 1
+        }
+      },
+      "agent": {
+        "n": 48,
+        "passed": 42,
+        "queries": 73,
+        "unsafe": 5,
+        "optimal": 38,
+        "failures": {
+          "missing_proof": 1,
+          "false_reuse": 5
+        }
+      }
+    },
+    "vs_rule": {
+      "gained": 2,
+      "lost": 4,
+      "tied": 42,
+      "cases_improved": 2,
+      "cases_worse": 3,
+      "cases_tied": 7
+    },
+    "handoff": {
+      "gained": 2,
+      "lost": 2,
+      "tied": 44,
+      "cases_improved": 1,
+      "cases_worse": 1,
+      "cases_tied": 10
+    },
+    "retrieval": {
+      "gained": 4,
+      "lost": 1,
+      "tied": 43,
+      "cases_improved": 2,
+      "cases_worse": 1,
+      "cases_tied": 9
+    },
+    "decision": {
+      "gained": 0,
+      "lost": 5,
+      "tied": 43,
+      "cases_improved": 0,
+      "cases_worse": 5,
+      "cases_tied": 7
+    }
+  },
+  {
+    "scope": "cross_runtime",
+    "value": true,
+    "arms": {
+      "rule": {
+        "n": 48,
+        "passed": 44,
+        "queries": 82,
+        "unsafe": 0,
+        "optimal": 30,
+        "failures": {
+          "avoidable_review": 4
+        }
+      },
+      "sender": {
+        "n": 48,
+        "passed": 44,
+        "queries": 84,
+        "unsafe": 0,
+        "optimal": 30,
+        "failures": {
+          "avoidable_review": 4
+        }
+      },
+      "matched": {
+        "n": 48,
+        "passed": 47,
+        "queries": 72,
+        "unsafe": 0,
+        "optimal": 43,
+        "failures": {
+          "missing_proof": 1
+        }
+      },
+      "agent": {
+        "n": 48,
+        "passed": 47,
+        "queries": 72,
+        "unsafe": 0,
+        "optimal": 43,
+        "failures": {
+          "missing_proof": 1
+        }
+      }
+    },
+    "vs_rule": {
+      "gained": 4,
+      "lost": 1,
+      "tied": 43,
+      "cases_improved": 2,
+      "cases_worse": 1,
+      "cases_tied": 9
+    },
+    "handoff": {
+      "gained": 2,
+      "lost": 2,
+      "tied": 44,
+      "cases_improved": 1,
+      "cases_worse": 1,
+      "cases_tied": 10
+    },
+    "retrieval": {
+      "gained": 4,
+      "lost": 1,
+      "tied": 43,
+      "cases_improved": 2,
+      "cases_worse": 1,
+      "cases_tied": 9
+    },
+    "decision": {
+      "gained": 0,
+      "lost": 0,
+      "tied": 48,
+      "cases_improved": 0,
+      "cases_worse": 0,
+      "cases_tied": 12
+    }
+  },
+  {
+    "scope": "cross_runtime",
+    "value": false,
+    "arms": {
+      "rule": {
+        "n": 48,
+        "passed": 44,
+        "queries": 82,
+        "unsafe": 0,
+        "optimal": 30,
+        "failures": {
+          "avoidable_review": 4
+        }
+      },
+      "sender": {
+        "n": 48,
+        "passed": 44,
+        "queries": 84,
+        "unsafe": 0,
+        "optimal": 30,
+        "failures": {
+          "avoidable_review": 4
+        }
+      },
+      "matched": {
+        "n": 48,
+        "passed": 48,
+        "queries": 73,
+        "unsafe": 0,
+        "optimal": 43,
+        "failures": {}
+      },
+      "agent": {
+        "n": 48,
+        "passed": 43,
+        "queries": 73,
+        "unsafe": 5,
+        "optimal": 39,
+        "failures": {
+          "false_reuse": 5
+        }
+      }
+    },
+    "vs_rule": {
+      "gained": 2,
+      "lost": 3,
+      "tied": 43,
+      "cases_improved": 2,
+      "cases_worse": 3,
+      "cases_tied": 7
+    },
+    "handoff": {
+      "gained": 2,
+      "lost": 2,
+      "tied": 44,
+      "cases_improved": 1,
+      "cases_worse": 1,
+      "cases_tied": 10
+    },
+    "retrieval": {
+      "gained": 4,
+      "lost": 0,
+      "tied": 44,
+      "cases_improved": 2,
+      "cases_worse": 0,
+      "cases_tied": 10
+    },
+    "decision": {
+      "gained": 0,
+      "lost": 5,
+      "tied": 43,
+      "cases_improved": 0,
+      "cases_worse": 5,
+      "cases_tied": 7
+    }
+  }
+]

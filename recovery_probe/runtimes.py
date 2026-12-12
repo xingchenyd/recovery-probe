@@ -108,7 +108,7 @@ def execute(runtime, prompt, infer, score):
         from pydantic_ai import Agent
         from pydantic_ai.models.function import FunctionModel
         from pydantic_ai.messages import ModelResponse, ToolCallPart
-        def apply_batch(decisions: dict[str,str]) -> list[dict]:
+        def apply_batch(decisions: dict[str,str]) -> list[dict] | dict:
             """Apply validated decisions to independent local business environments."""
             return score(decisions)
         def call(messages, info):

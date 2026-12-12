@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import random
 import re
 from pathlib import Path
@@ -46,6 +47,8 @@ def ask(directory, replay, calls, variant, role, phase, model, runtime, prompt, 
     key = "-".join((variant, role, runtime, model, str(phase)))
     path = directory / (key + ".json") if directory else None
     if replay is not None:
+        if len(calls) >= len(replay):
+            raise ValueError("Incomplete replay")
         receipt = replay[len(calls)]
     elif path and path.exists():
         receipt = read(path)
@@ -95,7 +98,6 @@ def send(variant, directory, replay, calls, engines):
 
     packets = execute(runtime, prompt, infer, packet)[0] if engines else packet(infer(prompt))
     # Force the receiving agent to consume only the serialized handoff, never the sender context.
-    import json
     return json.loads(canonical(packets))
 
 

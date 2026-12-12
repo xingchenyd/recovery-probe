@@ -13,6 +13,7 @@ NAME = "Recovery Probe"
 
 
 TRANSFER = ASSETS / "transfer.json"
+FIELD = ASSETS / "field.json"
 
 
 def frozen_transfer(path=None):
@@ -36,16 +37,18 @@ def render(data, live=False):
     def encode(obj):
         return json.dumps(obj, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
 
-    css = source("style.css") + "\n" + source("transfer.css")
-    js = source("transfer.js") + "\n" + source("app.js")
+    css = "\n".join(map(source, ("style.css", "transfer.css", "field.css")))
+    js = "\n".join(map(source, ("transfer.js", "field.js", "app.js")))
     page = source("index.html").replace("/*CSS*/", css).replace("/*JS*/", js)
     page = page.replace("@LIVE@", "true" if live else "false")
     # Substitute placeholders once so an identical string in either payload stays literal.
-    left, right = page.split("/*REPORT*/", 1)
-    between, end = right.split("/*TRANSFER*/", 1)
-    control = frozen_transfer(ASSETS / "prose.json")
-    return (left + encode(data) + between + encode(frozen_transfer())
-            + end.replace("/*PROSE*/", encode(control)))
+    sections = (("REPORT", data), ("TRANSFER", frozen_transfer()),
+                ("PROSE", frozen_transfer(ASSETS / "prose.json")), ("FIELD", frozen_transfer(FIELD)))
+    parts = []
+    for key, payload in sections:
+        before, page = page.split(f"/*{key}*/", 1)
+        parts.extend((before, encode(payload)))
+    return "".join(parts) + page
 
 
 def custom(body):

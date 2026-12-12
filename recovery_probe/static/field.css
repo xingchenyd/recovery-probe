@@ -1,0 +1,42 @@
+/* Active evidence collection, using the same presentation as the v0.2 replay. */
+#field{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#field select{border:1px solid var(--border);border-radius:7px;background:white;color:var(--ink);padding:7px 10px;max-width:100%;min-width:0}
+#field select:focus-visible,#field summary:focus-visible{outline:3px solid var(--shine)}
+#field .tr-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
+#field .tr-controls label{display:grid;grid-template-columns:70px minmax(0,1fr)}
+#field .tr-controls select{max-width:none}
+#field .tr-details{min-width:660px}
+#field .tr-details td{vertical-align:middle}
+#field .tr-details td:nth-child(3){min-width:116px}
+#field .tr-section{flex-wrap:wrap}
+#field .tr-section label{max-width:100%}
+#field .fd-case{border-top:1px solid var(--border);margin:0}
+#field .fd-case>summary{padding:12px 0}
+#field .fd-case>summary b{font-size:14px}
+#field .fd-case .badge{margin-left:6px}
+#field .fd-route{display:block;margin-top:5px;color:var(--sub);font-size:12px}
+#field .fd-body{padding:8px 0 18px;font-size:13px}
+#field .fd-body details{margin:8px 0}
+#field .fd-traces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+#field .fd-traces article{background:var(--paper);border-radius:10px;padding:16px}
+#field .fd-traces article+article{background:var(--light)}
+#field .fd-note,#field .fd-verdict,#field .fd-step{margin-top:12px}
+#field .fd-verdict .badge{margin:0 4px 0 0}
+#field .fd-step pre{background:white;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;margin:5px 0;border-radius:6px;font-size:12px}
+@media(min-width:761px) and (max-width:990px){#field .tr-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  #field .tr-controls{grid-template-columns:minmax(0,1fr);gap:7px}
+  #field .tr-details{display:block;min-width:0;width:100%}
+  #field .tr-details :is(tbody,tr,td){display:block;width:100%}
+  #field .tr-details thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #field .tr-details tr{padding:8px 0;border-bottom:1px solid var(--border)}
+  #field .tr-details td{display:grid;grid-template-columns:106px minmax(0,1fr);max-width:none;padding:3px 0;border:0}
+  #field .tr-details td:before{content:attr(data-title);color:var(--sub);font-size:12px}
+  #field .tr-meter{max-width:100%}
+  #field .fd-traces{grid-template-columns:minmax(0,1fr)}
+  #field .fd-traces article{padding:12px}
+}
+@media(max-width:365px){
+  nav button{gap:3px;padding-inline:0;font-size:11px}
+  nav button small{font-size:9px}
+}

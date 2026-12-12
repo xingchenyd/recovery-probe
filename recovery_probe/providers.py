@@ -9,7 +9,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from .runtimes import canonical, live_codex, validate_keys
+from .runtimes import live_codex, validate_keys
 
 SENDER = "claude-sonnet-5-5-low"
 RECEIVERS = ("gpt-6.3-astra", "deepseek-v4.1-flash")
@@ -34,12 +34,15 @@ def parse(text):
         if len(dict(items)) != len(items):
             raise ValueError("Duplicate key")
         return dict(items)
-    return json.loads(text[text.index("{"):text.rindex("}") + 1], object_pairs_hook=unique)
-
-
-def schema(keys):
-    return {"type": "object", "properties": {k: {"type": "string"} for k in keys},
-            "required": list(keys), "additionalProperties": False}
+    body = text[text.index("{"):text.rindex("}") + 1]
+    decoder = json.JSONDecoder(object_pairs_hook=unique)
+    value, end = decoder.raw_decode(body)
+    while "{" in body[end:]:
+        start = body.index("{", end)
+        again, end = decoder.raw_decode(body, start)
+        if value != again:
+            raise ValueError("Conflicting answer objects")
+    return value
 
 
 def request(model, prompt, keys):
@@ -47,9 +50,8 @@ def request(model, prompt, keys):
         return live_codex(prompt, list(keys), model)
     with tempfile.TemporaryDirectory(prefix="field-run-") as td:
         if model == SENDER:
-            Path(td, "shape.json").write_text(canonical(schema(keys)), encoding="utf-8")
             cmd = [executable("agy"), "--model", model, "--disable-slash-commands",
-                   "--output-format", "json", "--json-schema", "shape.json",
+                   "--output-format", "json",
                    "--print-timeout", "130s", "--print", prompt]
             stdin = b""
         elif model == RECEIVERS[1]:

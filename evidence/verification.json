@@ -1,11 +1,11 @@
 {
   "project": "recovery-probe",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "platform": "Windows",
   "python": "3.13.9",
   "tests": {
     "core": {
-      "count": 36,
+      "count": 53,
       "tests": [
         "test_bounds_and_label_guard",
         "test_cheap_combination_vs_expensive_receipt",
@@ -18,6 +18,22 @@
         "test_race_versus_idempotence",
         "test_regression_injected",
         "test_revoke_and_pass",
+        "test_budget_duplicate_and_early_stop",
+        "test_envelope_detects_drift_or_invented_notes",
+        "test_malformed_json_does_not_get_silently_replaced",
+        "test_only_selected_notes_cross_boundary",
+        "test_paired_arms_are_required",
+        "test_published_pairing",
+        "test_reference_policies_work_without_exposed_ids",
+        "test_relay_policy_preserves_suggestions_and_evidence",
+        "test_replay_cannot_make_fresh_requests",
+        "test_all_tool_subsets_grade_independently",
+        "test_cannot_forge_or_overquery",
+        "test_decision_requires_readable_authority_not_copy_or_draft",
+        "test_four_notes_and_no_oracle_in_views",
+        "test_late_arrival_distinct_effect_types_and_protected_peer",
+        "test_lexical_policy_only_sees_public_information",
+        "test_unseen_ticket_and_notes",
         "test_bad_inputs_and_unrelated_databases",
         "test_changed_payload_is_rejected_without_partial_writes",
         "test_distinct_business_ids_share_the_same_observation",
@@ -41,6 +57,7 @@
         "test_same_view_needs_opposite_action",
         "test_custom",
         "test_export_is_self_contained",
+        "test_field_snapshot_is_optional_and_escaped",
         "test_http",
         "test_transfer_optional_and_independent"
       ]
@@ -57,32 +74,46 @@
       ]
     }
   },
-  "replay": {
-    "study": true,
-    "prose": true,
-    "engines": [
-      "LangGraph",
-      "PydanticAI"
+  "engines": [
+    "LangGraph",
+    "PydanticAI"
+  ],
+  "offline_replay": [
+    "primary",
+    "prose",
+    "field"
+  ],
+  "field": {
+    "calls": 26,
+    "paired_runs": 96,
+    "distinct_cases": 12,
+    "variants": 2,
+    "arms": 4,
+    "relay_checks": [
+      "LangGraph to PydanticAI",
+      "PydanticAI to LangGraph",
+      "agent vs rule final decision"
     ]
   },
   "browser": {
     "name": "Chrome",
-    "headless": true,
     "modes": [
       "local",
       "offline"
     ],
     "widths": [
       1280,
-      390
+      390,
+      320
     ],
     "checks": [
-      "8 filter states",
-      "paired results",
-      "prose control",
-      "both JSON downloads",
-      "no horizontal overflow",
-      "no JS errors"
+      "filters",
+      "route comparison",
+      "case details",
+      "export fidelity",
+      "local benchmark rerun at 1280",
+      "overflow",
+      "JS errors"
     ]
   }
 }

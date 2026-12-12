@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "recovery-probe"
-version = "0.2.0"
+version = "0.3.0"
 description = "Probe ambiguous business effects in agent recovery"
 requires-python = ">=3.11"
 readme = "README.md"
