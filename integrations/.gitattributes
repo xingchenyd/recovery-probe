@@ -1,0 +1,3 @@
+source/*.zip binary
+evidence/results.json -text
+evidence/observations.json text eol=lf

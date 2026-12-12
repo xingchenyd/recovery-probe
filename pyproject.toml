@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recovery-probe"
+version = "0.1.0"
+description = "Probe ambiguous business effects in agent recovery"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+recovery-probe = "recovery_probe.__main__:entry"
+
+[tool.setuptools]
+packages = ["recovery_probe"]
+
+[tool.setuptools.package-data]
+recovery_probe = ["static/*"]

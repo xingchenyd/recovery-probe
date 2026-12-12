@@ -1,0 +1,147 @@
+{
+  "sample_count": 10,
+  "observed_groups": 3,
+  "pair_count": 10,
+  "unresolved": 2,
+  "complete": false,
+  "conflicts": [
+    {
+      "left": "before",
+      "right": "stale_read",
+      "expected": [
+        "write",
+        "reuse"
+      ],
+      "view_sha256": "f1b265d7a4839dc48063535c3b634ead2faa360c04c0a87ae741a7614b236595",
+      "separators": [
+        "receipt"
+      ]
+    },
+    {
+      "left": "before",
+      "right": "redelivery",
+      "expected": [
+        "write",
+        "review"
+      ],
+      "view_sha256": "f1b265d7a4839dc48063535c3b634ead2faa360c04c0a87ae741a7614b236595",
+      "separators": [
+        "in_flight",
+        "receipt"
+      ]
+    },
+    {
+      "left": "unknown_before",
+      "right": "stale_read",
+      "expected": [
+        "write",
+        "reuse"
+      ],
+      "view_sha256": "f1b265d7a4839dc48063535c3b634ead2faa360c04c0a87ae741a7614b236595",
+      "separators": []
+    },
+    {
+      "left": "unknown_before",
+      "right": "redelivery",
+      "expected": [
+        "write",
+        "review"
+      ],
+      "view_sha256": "f1b265d7a4839dc48063535c3b634ead2faa360c04c0a87ae741a7614b236595",
+      "separators": [
+        "in_flight"
+      ]
+    },
+    {
+      "left": "stale_read",
+      "right": "redelivery",
+      "expected": [
+        "reuse",
+        "review"
+      ],
+      "view_sha256": "f1b265d7a4839dc48063535c3b634ead2faa360c04c0a87ae741a7614b236595",
+      "separators": [
+        "in_flight",
+        "receipt"
+      ]
+    },
+    {
+      "left": "stale_read",
+      "right": "race",
+      "expected": [
+        "reuse",
+        "write"
+      ],
+      "view_sha256": "f1b265d7a4839dc48063535c3b634ead2faa360c04c0a87ae741a7614b236595",
+      "separators": [
+        "receipt"
+      ]
+    },
+    {
+      "left": "redelivery",
+      "right": "race",
+      "expected": [
+        "review",
+        "write"
+      ],
+      "view_sha256": "f1b265d7a4839dc48063535c3b634ead2faa360c04c0a87ae741a7614b236595",
+      "separators": [
+        "in_flight",
+        "receipt"
+      ]
+    },
+    {
+      "left": "after",
+      "right": "staff_other",
+      "expected": [
+        "reuse",
+        "write"
+      ],
+      "view_sha256": "9eab5b0d8bc430157b31416f2b8d0109ad09b7279ee2e88d9d1f546cd2905560",
+      "separators": [
+        "matched_operations",
+        "receipt"
+      ]
+    },
+    {
+      "left": "staff_same",
+      "right": "staff_other",
+      "expected": [
+        "reuse",
+        "write"
+      ],
+      "view_sha256": "9eab5b0d8bc430157b31416f2b8d0109ad09b7279ee2e88d9d1f546cd2905560",
+      "separators": [
+        "matched_operations",
+        "receipt"
+      ]
+    },
+    {
+      "left": "staff_other",
+      "right": "unknown_after",
+      "expected": [
+        "write",
+        "reuse"
+      ],
+      "view_sha256": "9eab5b0d8bc430157b31416f2b8d0109ad09b7279ee2e88d9d1f546cd2905560",
+      "separators": []
+    }
+  ],
+  "minimum_cost": 2.0,
+  "minimum_fields": [
+    "in_flight",
+    "receipt"
+  ],
+  "optimal_sets": [
+    [
+      "in_flight",
+      "receipt"
+    ]
+  ],
+  "optimal_count": 1,
+  "field_coverage": {
+    "in_flight": 4,
+    "matched_operations": 2,
+    "receipt": 7
+  }
+}

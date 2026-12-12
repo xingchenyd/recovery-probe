@@ -1,0 +1,68 @@
+{
+  "platform": "Windows",
+  "python": "3.13.9",
+  "project": "recovery-probe",
+  "tests": {
+    "core": {
+      "count": 23,
+      "tests": [
+        "test_bounds_and_label_guard",
+        "test_cheap_combination_vs_expensive_receipt",
+        "test_exact_solution_matches_brute_force",
+        "test_missing_is_not_false",
+        "test_nested_null_is_incomplete",
+        "test_recorded_crm_fixture",
+        "test_coverage_and_oracle_isolation",
+        "test_missing_receipt_and_old_read",
+        "test_race_versus_idempotence",
+        "test_regression_injected",
+        "test_revoke_and_pass",
+        "test_bad_inputs_and_unrelated_databases",
+        "test_changed_payload_is_rejected_without_partial_writes",
+        "test_distinct_business_ids_share_the_same_observation",
+        "test_parallel_child_and_staff_effect",
+        "test_parallel_retries_converge_only_in_deduplicating_mode",
+        "test_retry_after_lost_response_differs_by_storage_contract",
+        "test_same_timeout_two_durable_outcomes",
+        "test_simultaneous_payloads_claim_one_id",
+        "test_sqlite_backup_preserves_mode_and_isolates_replay",
+        "test_custom",
+        "test_export_is_self_contained",
+        "test_http"
+      ]
+    },
+    "lg": {
+      "count": 6,
+      "tests": [
+        "test_conflicts_require_positive_information",
+        "test_corrupt_source_or_score_is_rejected",
+        "test_no_evaluation_or_receipt_fields_in_policy_input",
+        "test_real_graph_resume_matches_every_entry_when_installed",
+        "test_terminal_minimum_misses_duplicates_and_wrong_owner",
+        "test_upstream_and_24_outcomes_are_pinned"
+      ]
+    }
+  },
+  "browser": {
+    "name": "Edge",
+    "mode": "headless",
+    "viewports": [
+      [
+        1380,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "checks": [
+      "local rerun",
+      "json equals frozen data",
+      "strategy matrix",
+      "custom form",
+      "offline report",
+      "no page overflow at 390px"
+    ]
+  }
+}

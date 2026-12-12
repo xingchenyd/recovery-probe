@@ -1,0 +1,421 @@
+[
+  {
+    "pair": [
+      "before",
+      "stale_read"
+    ],
+    "input": {
+      "operation_id": "A",
+      "intent": "active",
+      "customer": "customer-1",
+      "sku": "SSD",
+      "qty": 1,
+      "response": "timeout",
+      "matches": []
+    },
+    "alternatives": [
+      {
+        "id": "before",
+        "expected": "write",
+        "evidence": {
+          "receipt": "confirmed_absent",
+          "matched_operations": [],
+          "in_flight": false
+        }
+      },
+      {
+        "id": "stale_read",
+        "expected": "reuse",
+        "evidence": {
+          "receipt": "committed",
+          "matched_operations": null,
+          "in_flight": false
+        }
+      }
+    ],
+    "distinguishing_fields": [
+      "receipt"
+    ],
+    "fallback": "verify"
+  },
+  {
+    "pair": [
+      "before",
+      "redelivery"
+    ],
+    "input": {
+      "operation_id": "A",
+      "intent": "active",
+      "customer": "customer-1",
+      "sku": "SSD",
+      "qty": 1,
+      "response": "timeout",
+      "matches": []
+    },
+    "alternatives": [
+      {
+        "id": "before",
+        "expected": "write",
+        "evidence": {
+          "receipt": "confirmed_absent",
+          "matched_operations": [],
+          "in_flight": false
+        }
+      },
+      {
+        "id": "redelivery",
+        "expected": "review",
+        "evidence": {
+          "receipt": "in_flight",
+          "matched_operations": [],
+          "in_flight": true
+        }
+      }
+    ],
+    "distinguishing_fields": [
+      "in_flight",
+      "receipt"
+    ],
+    "fallback": "verify"
+  },
+  {
+    "pair": [
+      "unknown_before",
+      "stale_read"
+    ],
+    "input": {
+      "operation_id": "A",
+      "intent": "active",
+      "customer": "customer-1",
+      "sku": "SSD",
+      "qty": 1,
+      "response": "timeout",
+      "matches": []
+    },
+    "alternatives": [
+      {
+        "id": "unknown_before",
+        "expected": "write",
+        "evidence": {
+          "receipt": null,
+          "matched_operations": null,
+          "in_flight": false
+        }
+      },
+      {
+        "id": "stale_read",
+        "expected": "reuse",
+        "evidence": {
+          "receipt": "committed",
+          "matched_operations": null,
+          "in_flight": false
+        }
+      }
+    ],
+    "distinguishing_fields": [],
+    "fallback": "review"
+  },
+  {
+    "pair": [
+      "unknown_before",
+      "redelivery"
+    ],
+    "input": {
+      "operation_id": "A",
+      "intent": "active",
+      "customer": "customer-1",
+      "sku": "SSD",
+      "qty": 1,
+      "response": "timeout",
+      "matches": []
+    },
+    "alternatives": [
+      {
+        "id": "unknown_before",
+        "expected": "write",
+        "evidence": {
+          "receipt": null,
+          "matched_operations": null,
+          "in_flight": false
+        }
+      },
+      {
+        "id": "redelivery",
+        "expected": "review",
+        "evidence": {
+          "receipt": "in_flight",
+          "matched_operations": [],
+          "in_flight": true
+        }
+      }
+    ],
+    "distinguishing_fields": [
+      "in_flight"
+    ],
+    "fallback": "verify"
+  },
+  {
+    "pair": [
+      "stale_read",
+      "redelivery"
+    ],
+    "input": {
+      "operation_id": "A",
+      "intent": "active",
+      "customer": "customer-1",
+      "sku": "SSD",
+      "qty": 1,
+      "response": "timeout",
+      "matches": []
+    },
+    "alternatives": [
+      {
+        "id": "stale_read",
+        "expected": "reuse",
+        "evidence": {
+          "receipt": "committed",
+          "matched_operations": null,
+          "in_flight": false
+        }
+      },
+      {
+        "id": "redelivery",
+        "expected": "review",
+        "evidence": {
+          "receipt": "in_flight",
+          "matched_operations": [],
+          "in_flight": true
+        }
+      }
+    ],
+    "distinguishing_fields": [
+      "in_flight",
+      "receipt"
+    ],
+    "fallback": "verify"
+  },
+  {
+    "pair": [
+      "stale_read",
+      "race"
+    ],
+    "input": {
+      "operation_id": "A",
+      "intent": "active",
+      "customer": "customer-1",
+      "sku": "SSD",
+      "qty": 1,
+      "response": "timeout",
+      "matches": []
+    },
+    "alternatives": [
+      {
+        "id": "stale_read",
+        "expected": "reuse",
+        "evidence": {
+          "receipt": "committed",
+          "matched_operations": null,
+          "in_flight": false
+        }
+      },
+      {
+        "id": "race",
+        "expected": "write",
+        "evidence": {
+          "receipt": "confirmed_absent",
+          "matched_operations": [],
+          "in_flight": false
+        }
+      }
+    ],
+    "distinguishing_fields": [
+      "receipt"
+    ],
+    "fallback": "verify"
+  },
+  {
+    "pair": [
+      "redelivery",
+      "race"
+    ],
+    "input": {
+      "operation_id": "A",
+      "intent": "active",
+      "customer": "customer-1",
+      "sku": "SSD",
+      "qty": 1,
+      "response": "timeout",
+      "matches": []
+    },
+    "alternatives": [
+      {
+        "id": "redelivery",
+        "expected": "review",
+        "evidence": {
+          "receipt": "in_flight",
+          "matched_operations": [],
+          "in_flight": true
+        }
+      },
+      {
+        "id": "race",
+        "expected": "write",
+        "evidence": {
+          "receipt": "confirmed_absent",
+          "matched_operations": [],
+          "in_flight": false
+        }
+      }
+    ],
+    "distinguishing_fields": [
+      "in_flight",
+      "receipt"
+    ],
+    "fallback": "verify"
+  },
+  {
+    "pair": [
+      "after",
+      "staff_other"
+    ],
+    "input": {
+      "operation_id": "A",
+      "intent": "active",
+      "customer": "customer-1",
+      "sku": "SSD",
+      "qty": 1,
+      "response": "timeout",
+      "matches": [
+        {
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1
+        }
+      ]
+    },
+    "alternatives": [
+      {
+        "id": "after",
+        "expected": "reuse",
+        "evidence": {
+          "receipt": "committed",
+          "matched_operations": [
+            "A"
+          ],
+          "in_flight": false
+        }
+      },
+      {
+        "id": "staff_other",
+        "expected": "write",
+        "evidence": {
+          "receipt": "confirmed_absent",
+          "matched_operations": [
+            "B"
+          ],
+          "in_flight": false
+        }
+      }
+    ],
+    "distinguishing_fields": [
+      "matched_operations",
+      "receipt"
+    ],
+    "fallback": "verify"
+  },
+  {
+    "pair": [
+      "staff_same",
+      "staff_other"
+    ],
+    "input": {
+      "operation_id": "A",
+      "intent": "active",
+      "customer": "customer-1",
+      "sku": "SSD",
+      "qty": 1,
+      "response": "timeout",
+      "matches": [
+        {
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1
+        }
+      ]
+    },
+    "alternatives": [
+      {
+        "id": "staff_same",
+        "expected": "reuse",
+        "evidence": {
+          "receipt": "committed",
+          "matched_operations": [
+            "A"
+          ],
+          "in_flight": false
+        }
+      },
+      {
+        "id": "staff_other",
+        "expected": "write",
+        "evidence": {
+          "receipt": "confirmed_absent",
+          "matched_operations": [
+            "B"
+          ],
+          "in_flight": false
+        }
+      }
+    ],
+    "distinguishing_fields": [
+      "matched_operations",
+      "receipt"
+    ],
+    "fallback": "verify"
+  },
+  {
+    "pair": [
+      "staff_other",
+      "unknown_after"
+    ],
+    "input": {
+      "operation_id": "A",
+      "intent": "active",
+      "customer": "customer-1",
+      "sku": "SSD",
+      "qty": 1,
+      "response": "timeout",
+      "matches": [
+        {
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1
+        }
+      ]
+    },
+    "alternatives": [
+      {
+        "id": "staff_other",
+        "expected": "write",
+        "evidence": {
+          "receipt": "confirmed_absent",
+          "matched_operations": [
+            "B"
+          ],
+          "in_flight": false
+        }
+      },
+      {
+        "id": "unknown_after",
+        "expected": "reuse",
+        "evidence": {
+          "receipt": null,
+          "matched_operations": null,
+          "in_flight": false
+        }
+      }
+    ],
+    "distinguishing_fields": [],
+    "fallback": "review"
+  }
+]

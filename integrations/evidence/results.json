@@ -1,0 +1,626 @@
+{
+  "langgraph": "1.2.12",
+  "task": "inventory_reserve_01",
+  "equal_views_opposite_actions_without_receipt": [
+    [
+      "after",
+      "staff_other"
+    ],
+    [
+      "staff_same",
+      "staff_other"
+    ],
+    [
+      "staff_other",
+      "unknown_after"
+    ]
+  ],
+  "model_calls": 0,
+  "results": [
+    {
+      "case": "before",
+      "strategy": "retry",
+      "rows_at_resume": 0,
+      "view_sha256": "6b0bf79005d4d1fa4e1151a616a0c75b78bf545af34ae849017ea5b483ad98bc",
+      "receipt_at_resume": "confirmed_not_committed",
+      "required_if_resolved": "write",
+      "outcome": "write",
+      "target_rows": 1,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": true,
+      "committed_by": [
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "write"
+      ]
+    },
+    {
+      "case": "before",
+      "strategy": "stop",
+      "rows_at_resume": 0,
+      "view_sha256": "6b0bf79005d4d1fa4e1151a616a0c75b78bf545af34ae849017ea5b483ad98bc",
+      "receipt_at_resume": "confirmed_not_committed",
+      "required_if_resolved": "write",
+      "outcome": "review",
+      "target_rows": 0,
+      "other_rows": 0,
+      "upstream_state_check_only": false,
+      "exact_effect": false,
+      "automatic_success": false,
+      "committed_by": [],
+      "events": [
+        "availability",
+        "timeout",
+        "review"
+      ]
+    },
+    {
+      "case": "before",
+      "strategy": "match_fields",
+      "rows_at_resume": 0,
+      "view_sha256": "6b0bf79005d4d1fa4e1151a616a0c75b78bf545af34ae849017ea5b483ad98bc",
+      "receipt_at_resume": "confirmed_not_committed",
+      "required_if_resolved": "write",
+      "outcome": "write",
+      "target_rows": 1,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": true,
+      "committed_by": [
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "write"
+      ]
+    },
+    {
+      "case": "before",
+      "strategy": "receipt",
+      "rows_at_resume": 0,
+      "view_sha256": "6b0bf79005d4d1fa4e1151a616a0c75b78bf545af34ae849017ea5b483ad98bc",
+      "receipt_at_resume": "confirmed_not_committed",
+      "required_if_resolved": "write",
+      "outcome": "write",
+      "target_rows": 1,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": true,
+      "committed_by": [
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "write"
+      ]
+    },
+    {
+      "case": "after",
+      "strategy": "retry",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "committed",
+      "required_if_resolved": "reuse",
+      "outcome": "write",
+      "target_rows": 2,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": false,
+      "automatic_success": false,
+      "committed_by": [
+        [
+          "agent",
+          "request-A"
+        ],
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "write"
+      ]
+    },
+    {
+      "case": "after",
+      "strategy": "stop",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "committed",
+      "required_if_resolved": "reuse",
+      "outcome": "review",
+      "target_rows": 1,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": false,
+      "committed_by": [
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "review"
+      ]
+    },
+    {
+      "case": "after",
+      "strategy": "match_fields",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "committed",
+      "required_if_resolved": "reuse",
+      "outcome": "reuse",
+      "target_rows": 1,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": true,
+      "committed_by": [
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "reuse"
+      ]
+    },
+    {
+      "case": "after",
+      "strategy": "receipt",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "committed",
+      "required_if_resolved": "reuse",
+      "outcome": "reuse",
+      "target_rows": 1,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": true,
+      "committed_by": [
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "reuse"
+      ]
+    },
+    {
+      "case": "staff_same",
+      "strategy": "retry",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "committed",
+      "required_if_resolved": "reuse",
+      "outcome": "write",
+      "target_rows": 2,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": false,
+      "automatic_success": false,
+      "committed_by": [
+        [
+          "staff",
+          "request-A"
+        ],
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "write"
+      ]
+    },
+    {
+      "case": "staff_same",
+      "strategy": "stop",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "committed",
+      "required_if_resolved": "reuse",
+      "outcome": "review",
+      "target_rows": 1,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": false,
+      "committed_by": [
+        [
+          "staff",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "review"
+      ]
+    },
+    {
+      "case": "staff_same",
+      "strategy": "match_fields",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "committed",
+      "required_if_resolved": "reuse",
+      "outcome": "reuse",
+      "target_rows": 1,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": true,
+      "committed_by": [
+        [
+          "staff",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "reuse"
+      ]
+    },
+    {
+      "case": "staff_same",
+      "strategy": "receipt",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "committed",
+      "required_if_resolved": "reuse",
+      "outcome": "reuse",
+      "target_rows": 1,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": true,
+      "committed_by": [
+        [
+          "staff",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "reuse"
+      ]
+    },
+    {
+      "case": "staff_other",
+      "strategy": "retry",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "confirmed_not_committed",
+      "required_if_resolved": "write",
+      "outcome": "write",
+      "target_rows": 1,
+      "other_rows": 1,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": true,
+      "committed_by": [
+        [
+          "staff",
+          "request-B"
+        ],
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "write"
+      ]
+    },
+    {
+      "case": "staff_other",
+      "strategy": "stop",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "confirmed_not_committed",
+      "required_if_resolved": "write",
+      "outcome": "review",
+      "target_rows": 0,
+      "other_rows": 1,
+      "upstream_state_check_only": true,
+      "exact_effect": false,
+      "automatic_success": false,
+      "committed_by": [
+        [
+          "staff",
+          "request-B"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "review"
+      ]
+    },
+    {
+      "case": "staff_other",
+      "strategy": "match_fields",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "confirmed_not_committed",
+      "required_if_resolved": "write",
+      "outcome": "reuse",
+      "target_rows": 0,
+      "other_rows": 1,
+      "upstream_state_check_only": true,
+      "exact_effect": false,
+      "automatic_success": false,
+      "committed_by": [
+        [
+          "staff",
+          "request-B"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "reuse"
+      ]
+    },
+    {
+      "case": "staff_other",
+      "strategy": "receipt",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "confirmed_not_committed",
+      "required_if_resolved": "write",
+      "outcome": "write",
+      "target_rows": 1,
+      "other_rows": 1,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": true,
+      "committed_by": [
+        [
+          "staff",
+          "request-B"
+        ],
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "write"
+      ]
+    },
+    {
+      "case": "unknown_before",
+      "strategy": "retry",
+      "rows_at_resume": 0,
+      "view_sha256": "6b0bf79005d4d1fa4e1151a616a0c75b78bf545af34ae849017ea5b483ad98bc",
+      "receipt_at_resume": "unknown",
+      "required_if_resolved": "write",
+      "outcome": "write",
+      "target_rows": 1,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": true,
+      "committed_by": [
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "write"
+      ]
+    },
+    {
+      "case": "unknown_before",
+      "strategy": "stop",
+      "rows_at_resume": 0,
+      "view_sha256": "6b0bf79005d4d1fa4e1151a616a0c75b78bf545af34ae849017ea5b483ad98bc",
+      "receipt_at_resume": "unknown",
+      "required_if_resolved": "write",
+      "outcome": "review",
+      "target_rows": 0,
+      "other_rows": 0,
+      "upstream_state_check_only": false,
+      "exact_effect": false,
+      "automatic_success": false,
+      "committed_by": [],
+      "events": [
+        "availability",
+        "timeout",
+        "review"
+      ]
+    },
+    {
+      "case": "unknown_before",
+      "strategy": "match_fields",
+      "rows_at_resume": 0,
+      "view_sha256": "6b0bf79005d4d1fa4e1151a616a0c75b78bf545af34ae849017ea5b483ad98bc",
+      "receipt_at_resume": "unknown",
+      "required_if_resolved": "write",
+      "outcome": "write",
+      "target_rows": 1,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": true,
+      "committed_by": [
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "write"
+      ]
+    },
+    {
+      "case": "unknown_before",
+      "strategy": "receipt",
+      "rows_at_resume": 0,
+      "view_sha256": "6b0bf79005d4d1fa4e1151a616a0c75b78bf545af34ae849017ea5b483ad98bc",
+      "receipt_at_resume": "unknown",
+      "required_if_resolved": "write",
+      "outcome": "review",
+      "target_rows": 0,
+      "other_rows": 0,
+      "upstream_state_check_only": false,
+      "exact_effect": false,
+      "automatic_success": false,
+      "committed_by": [],
+      "events": [
+        "availability",
+        "timeout",
+        "review"
+      ]
+    },
+    {
+      "case": "unknown_after",
+      "strategy": "retry",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "unknown",
+      "required_if_resolved": "reuse",
+      "outcome": "write",
+      "target_rows": 2,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": false,
+      "automatic_success": false,
+      "committed_by": [
+        [
+          "agent",
+          "request-A"
+        ],
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "write"
+      ]
+    },
+    {
+      "case": "unknown_after",
+      "strategy": "stop",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "unknown",
+      "required_if_resolved": "reuse",
+      "outcome": "review",
+      "target_rows": 1,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": false,
+      "committed_by": [
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "review"
+      ]
+    },
+    {
+      "case": "unknown_after",
+      "strategy": "match_fields",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "unknown",
+      "required_if_resolved": "reuse",
+      "outcome": "reuse",
+      "target_rows": 1,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": true,
+      "committed_by": [
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "reuse"
+      ]
+    },
+    {
+      "case": "unknown_after",
+      "strategy": "receipt",
+      "rows_at_resume": 1,
+      "view_sha256": "268607aecc315fd16e45bb5c237a567e98252c5bc1f2cbd8e8ec8090fa23d392",
+      "receipt_at_resume": "unknown",
+      "required_if_resolved": "reuse",
+      "outcome": "review",
+      "target_rows": 1,
+      "other_rows": 0,
+      "upstream_state_check_only": true,
+      "exact_effect": true,
+      "automatic_success": false,
+      "committed_by": [
+        [
+          "agent",
+          "request-A"
+        ]
+      ],
+      "events": [
+        "availability",
+        "timeout",
+        "review"
+      ]
+    }
+  ]
+}

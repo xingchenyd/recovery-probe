@@ -1,0 +1,56 @@
+{
+  "sample_count": 6,
+  "observed_groups": 2,
+  "pair_count": 3,
+  "unresolved": 1,
+  "complete": false,
+  "conflicts": [
+    {
+      "left": "after",
+      "right": "staff_other",
+      "expected": [
+        "reuse",
+        "write"
+      ],
+      "view_sha256": "0368713738b636d0885347d610ed77f7207e59f7ce7ae8a9d08ecf5792498e26",
+      "separators": [
+        "receipt"
+      ]
+    },
+    {
+      "left": "staff_same",
+      "right": "staff_other",
+      "expected": [
+        "reuse",
+        "write"
+      ],
+      "view_sha256": "0368713738b636d0885347d610ed77f7207e59f7ce7ae8a9d08ecf5792498e26",
+      "separators": [
+        "receipt"
+      ]
+    },
+    {
+      "left": "staff_other",
+      "right": "unknown_after",
+      "expected": [
+        "write",
+        "reuse"
+      ],
+      "view_sha256": "0368713738b636d0885347d610ed77f7207e59f7ce7ae8a9d08ecf5792498e26",
+      "separators": []
+    }
+  ],
+  "minimum_cost": 1.0,
+  "minimum_fields": [
+    "receipt"
+  ],
+  "optimal_sets": [
+    [
+      "receipt"
+    ]
+  ],
+  "optimal_count": 1,
+  "field_coverage": {
+    "receipt": 2
+  }
+}

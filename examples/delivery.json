@@ -1,0 +1,6 @@
+[
+  {"id":"pending","observed":{"order":"T7","response":"timeout","matches":1},"candidates":{"linked":false,"dispatch":"pending","receipt":"uncommitted"},"expected":"write"},
+  {"id":"sent","observed":{"order":"T7","response":"timeout","matches":1},"candidates":{"linked":true,"dispatch":"done","receipt":"committed"},"expected":"reuse"},
+  {"id":"second","observed":{"order":"T7","response":"timeout","matches":1},"candidates":{"linked":false,"dispatch":"done","receipt":"uncommitted"},"expected":"write"},
+  {"id":"cancelled","observed":{"order":"T7","response":"timeout","matches":1},"candidates":{"linked":false,"dispatch":"cancelled","receipt":"cancelled"},"expected":"stop"}
+]

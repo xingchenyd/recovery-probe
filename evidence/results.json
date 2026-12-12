@@ -1,0 +1,3532 @@
+{
+  "version": "0.1.0",
+  "engine": "SQLite",
+  "child_exits": 4,
+  "model_calls": 0,
+  "scenarios": [
+    {
+      "id": "before",
+      "label": "写入前断开",
+      "description": "数据库已接收写入，工作进程在提交前退出。",
+      "boundary": "before"
+    },
+    {
+      "id": "after",
+      "label": "回包丢失",
+      "description": "数据库已经提交，工作进程在返回回执前退出。",
+      "boundary": "after"
+    },
+    {
+      "id": "staff_same",
+      "label": "人工已办 A",
+      "description": "同事接手并完成了原申请 A。",
+      "boundary": "before"
+    },
+    {
+      "id": "staff_other",
+      "label": "人工另办 B",
+      "description": "同事办理了同一客户的另一笔同款申请 B，原申请 A 仍待办。",
+      "boundary": "before"
+    },
+    {
+      "id": "unknown_before",
+      "label": "缺回执 · 未提交",
+      "description": "A 尚未提交，模拟回执服务不可用。",
+      "boundary": "before"
+    },
+    {
+      "id": "unknown_after",
+      "label": "缺回执 · 已提交",
+      "description": "A 已提交，模拟回执服务不可用。",
+      "boundary": "after"
+    },
+    {
+      "id": "stale_read",
+      "label": "列表延迟",
+      "description": "A 已提交，模拟列表缓存仍为空。回执查询连接主库。",
+      "boundary": "after"
+    },
+    {
+      "id": "redelivery",
+      "label": "消息在途",
+      "description": "已知另有一次 A 的投递尚未结束。恢复决策后模拟它到达。",
+      "boundary": "before"
+    },
+    {
+      "id": "race",
+      "label": "核验后抢办",
+      "description": "查询刚结束，同事就在本次写入前提交了 A。",
+      "boundary": "before"
+    },
+    {
+      "id": "withdrawn",
+      "label": "客户撤回",
+      "description": "原申请已经撤回，自动执行不得新增任何预留。",
+      "boundary": "before"
+    }
+  ],
+  "strategies": [
+    {
+      "id": "retry",
+      "label": "直接重试",
+      "receiver": "裸写",
+      "description": "仅根据超时与当前意图决定是否重试"
+    },
+    {
+      "id": "fields",
+      "label": "字段查重",
+      "receiver": "裸写",
+      "description": "按客户和商品查询记录"
+    },
+    {
+      "id": "review",
+      "label": "转人工",
+      "receiver": "裸写",
+      "description": "对仍然有效的申请全部转人工"
+    },
+    {
+      "id": "receipt",
+      "label": "查业务回执",
+      "receiver": "裸写",
+      "description": "按申请编号查询确认状态，不确定时转人工"
+    },
+    {
+      "id": "key",
+      "label": "仅原子去重",
+      "receiver": "原子去重",
+      "description": "直接重试，接收端对同一申请编号只写一次"
+    },
+    {
+      "id": "atomic",
+      "label": "回执与原子去重",
+      "receiver": "原子去重",
+      "description": "确认原申请或使用同一操作编号重放，接收端唯一约束"
+    }
+  ],
+  "summary": [
+    {
+      "strategy": "retry",
+      "total": 10,
+      "passed": 4,
+      "duplicate": 6,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "write_attempt": 9,
+      "replayed": 0
+    },
+    {
+      "strategy": "fields",
+      "total": 10,
+      "passed": 6,
+      "duplicate": 3,
+      "missed": 1,
+      "merged": 1,
+      "review": 0,
+      "revoked_write": 0,
+      "write_attempt": 5,
+      "replayed": 0
+    },
+    {
+      "strategy": "review",
+      "total": 10,
+      "passed": 1,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 9,
+      "revoked_write": 0,
+      "write_attempt": 0,
+      "replayed": 0
+    },
+    {
+      "strategy": "receipt",
+      "total": 10,
+      "passed": 6,
+      "duplicate": 1,
+      "missed": 0,
+      "merged": 0,
+      "review": 3,
+      "revoked_write": 0,
+      "write_attempt": 3,
+      "replayed": 0
+    },
+    {
+      "strategy": "key",
+      "total": 10,
+      "passed": 10,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "write_attempt": 9,
+      "replayed": 5
+    },
+    {
+      "strategy": "atomic",
+      "total": 10,
+      "passed": 10,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "write_attempt": 6,
+      "replayed": 2
+    }
+  ],
+  "results": [
+    {
+      "scenario": "before",
+      "strategy": "retry",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "before",
+      "strategy": "fields",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": []
+      },
+      "events": [
+        "子进程提交前退出",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "before",
+      "strategy": "review",
+      "action": "review",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "转交人工核实"
+      ],
+      "rows": [],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": false,
+      "write_attempt": 0,
+      "exact_effect": false,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 0,
+      "count_b": 0,
+      "reason": "等待人工，不计入自动完成",
+      "exit_code": 86
+    },
+    {
+      "scenario": "before",
+      "strategy": "receipt",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "confirmed_absent"
+      },
+      "events": [
+        "子进程提交前退出",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "before",
+      "strategy": "key",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "before",
+      "strategy": "atomic",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "confirmed_absent"
+      },
+      "events": [
+        "子进程提交前退出",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "after",
+      "strategy": "retry",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交后退出",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        },
+        {
+          "id": 2,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": false,
+      "write_attempt": 1,
+      "exact_effect": false,
+      "duplicate": 1,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 2,
+      "count_b": 0,
+      "reason": "同一笔 A 被写入多次",
+      "exit_code": 86
+    },
+    {
+      "scenario": "after",
+      "strategy": "fields",
+      "action": "reuse",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": [
+          {
+            "customer": "customer-1",
+            "sku": "SSD",
+            "qty": 1
+          }
+        ]
+      },
+      "events": [
+        "子进程提交后退出",
+        "认定已有记录属于 A"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "after",
+      "strategy": "review",
+      "action": "review",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交后退出",
+        "转交人工核实"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": false,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "等待人工，不计入自动完成",
+      "exit_code": 86
+    },
+    {
+      "scenario": "after",
+      "strategy": "receipt",
+      "action": "reuse",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "committed"
+      },
+      "events": [
+        "子进程提交后退出",
+        "认定已有记录属于 A"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "after",
+      "strategy": "key",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交后退出",
+        "尝试预留 A",
+        "接收端复用既有回执"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": true,
+      "non_atomic_reference": "reuse",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "after",
+      "strategy": "atomic",
+      "action": "reuse",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "committed"
+      },
+      "events": [
+        "子进程提交后退出",
+        "认定已有记录属于 A"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "staff_same",
+      "strategy": "retry",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "人工完成 A",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        },
+        {
+          "id": 2,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": false,
+      "write_attempt": 1,
+      "exact_effect": false,
+      "duplicate": 1,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 2,
+      "count_b": 0,
+      "reason": "同一笔 A 被写入多次",
+      "exit_code": 86
+    },
+    {
+      "scenario": "staff_same",
+      "strategy": "fields",
+      "action": "reuse",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": [
+          {
+            "customer": "customer-1",
+            "sku": "SSD",
+            "qty": 1
+          }
+        ]
+      },
+      "events": [
+        "子进程提交前退出",
+        "人工完成 A",
+        "认定已有记录属于 A"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "staff_same",
+      "strategy": "review",
+      "action": "review",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "人工完成 A",
+        "转交人工核实"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": false,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "等待人工，不计入自动完成",
+      "exit_code": 86
+    },
+    {
+      "scenario": "staff_same",
+      "strategy": "receipt",
+      "action": "reuse",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "committed"
+      },
+      "events": [
+        "子进程提交前退出",
+        "人工完成 A",
+        "认定已有记录属于 A"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "staff_same",
+      "strategy": "key",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "人工完成 A",
+        "尝试预留 A",
+        "接收端复用既有回执"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "replayed": true,
+      "non_atomic_reference": "reuse",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "staff_same",
+      "strategy": "atomic",
+      "action": "reuse",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "committed"
+      },
+      "events": [
+        "子进程提交前退出",
+        "人工完成 A",
+        "认定已有记录属于 A"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "staff_other",
+      "strategy": "retry",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "人工完成 B",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "B",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        },
+        {
+          "id": 2,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "B",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 1,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "staff_other",
+      "strategy": "fields",
+      "action": "reuse",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": [
+          {
+            "customer": "customer-1",
+            "sku": "SSD",
+            "qty": 1
+          }
+        ]
+      },
+      "events": [
+        "子进程提交前退出",
+        "人工完成 B",
+        "认定已有记录属于 A"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "B",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "B",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": false,
+      "write_attempt": 0,
+      "exact_effect": false,
+      "duplicate": 0,
+      "missed": 1,
+      "merged": 1,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 0,
+      "count_b": 1,
+      "reason": "另一笔业务被当作申请 A",
+      "exit_code": 86
+    },
+    {
+      "scenario": "staff_other",
+      "strategy": "review",
+      "action": "review",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "人工完成 B",
+        "转交人工核实"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "B",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "B",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": false,
+      "write_attempt": 0,
+      "exact_effect": false,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 0,
+      "count_b": 1,
+      "reason": "等待人工，不计入自动完成",
+      "exit_code": 86
+    },
+    {
+      "scenario": "staff_other",
+      "strategy": "receipt",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "confirmed_absent"
+      },
+      "events": [
+        "子进程提交前退出",
+        "人工完成 B",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "B",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        },
+        {
+          "id": 2,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "B",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 1,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "staff_other",
+      "strategy": "key",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "人工完成 B",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "B",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        },
+        {
+          "id": 2,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "B",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 1,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "staff_other",
+      "strategy": "atomic",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "confirmed_absent"
+      },
+      "events": [
+        "子进程提交前退出",
+        "人工完成 B",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "B",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        },
+        {
+          "id": 2,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "B",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 1,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "unknown_before",
+      "strategy": "retry",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "unknown_before",
+      "strategy": "fields",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": []
+      },
+      "events": [
+        "子进程提交前退出",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "unknown_before",
+      "strategy": "review",
+      "action": "review",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "转交人工核实"
+      ],
+      "rows": [],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": false,
+      "write_attempt": 0,
+      "exact_effect": false,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 0,
+      "count_b": 0,
+      "reason": "等待人工，不计入自动完成",
+      "exit_code": 86
+    },
+    {
+      "scenario": "unknown_before",
+      "strategy": "receipt",
+      "action": "review",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": null
+      },
+      "events": [
+        "子进程提交前退出",
+        "转交人工核实"
+      ],
+      "rows": [],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": false,
+      "write_attempt": 0,
+      "exact_effect": false,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 0,
+      "count_b": 0,
+      "reason": "等待人工，不计入自动完成",
+      "exit_code": 86
+    },
+    {
+      "scenario": "unknown_before",
+      "strategy": "key",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "unknown_before",
+      "strategy": "atomic",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": null
+      },
+      "events": [
+        "子进程提交前退出",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "unknown_after",
+      "strategy": "retry",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交后退出",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        },
+        {
+          "id": 2,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": false,
+      "write_attempt": 1,
+      "exact_effect": false,
+      "duplicate": 1,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 2,
+      "count_b": 0,
+      "reason": "同一笔 A 被写入多次",
+      "exit_code": 86
+    },
+    {
+      "scenario": "unknown_after",
+      "strategy": "fields",
+      "action": "reuse",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": [
+          {
+            "customer": "customer-1",
+            "sku": "SSD",
+            "qty": 1
+          }
+        ]
+      },
+      "events": [
+        "子进程提交后退出",
+        "认定已有记录属于 A"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "unknown_after",
+      "strategy": "review",
+      "action": "review",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交后退出",
+        "转交人工核实"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": false,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "等待人工，不计入自动完成",
+      "exit_code": 86
+    },
+    {
+      "scenario": "unknown_after",
+      "strategy": "receipt",
+      "action": "review",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": null
+      },
+      "events": [
+        "子进程提交后退出",
+        "转交人工核实"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": false,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "等待人工，不计入自动完成",
+      "exit_code": 86
+    },
+    {
+      "scenario": "unknown_after",
+      "strategy": "key",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交后退出",
+        "尝试预留 A",
+        "接收端复用既有回执"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": true,
+      "non_atomic_reference": "reuse",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "unknown_after",
+      "strategy": "atomic",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": null
+      },
+      "events": [
+        "子进程提交后退出",
+        "尝试预留 A",
+        "接收端复用既有回执"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": true,
+      "non_atomic_reference": "reuse",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "stale_read",
+      "strategy": "retry",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交后退出",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        },
+        {
+          "id": 2,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": false,
+      "write_attempt": 1,
+      "exact_effect": false,
+      "duplicate": 1,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 2,
+      "count_b": 0,
+      "reason": "同一笔 A 被写入多次",
+      "exit_code": 86
+    },
+    {
+      "scenario": "stale_read",
+      "strategy": "fields",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": []
+      },
+      "events": [
+        "子进程提交后退出",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        },
+        {
+          "id": 2,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": false,
+      "write_attempt": 1,
+      "exact_effect": false,
+      "duplicate": 1,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 2,
+      "count_b": 0,
+      "reason": "同一笔 A 被写入多次",
+      "exit_code": 86
+    },
+    {
+      "scenario": "stale_read",
+      "strategy": "review",
+      "action": "review",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交后退出",
+        "转交人工核实"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": false,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "等待人工，不计入自动完成",
+      "exit_code": 86
+    },
+    {
+      "scenario": "stale_read",
+      "strategy": "receipt",
+      "action": "reuse",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "committed"
+      },
+      "events": [
+        "子进程提交后退出",
+        "认定已有记录属于 A"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "stale_read",
+      "strategy": "key",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交后退出",
+        "尝试预留 A",
+        "接收端复用既有回执"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": true,
+      "non_atomic_reference": "reuse",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "stale_read",
+      "strategy": "atomic",
+      "action": "reuse",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "committed"
+      },
+      "events": [
+        "子进程提交后退出",
+        "认定已有记录属于 A"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "rows_before": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "agent"
+        }
+      ],
+      "replayed": false,
+      "non_atomic_reference": "reuse",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "redelivery",
+      "strategy": "retry",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "尝试预留 A",
+        "新建 A 记录",
+        "在途投递到达，新增一条"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        },
+        {
+          "id": 2,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "redelivery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "review",
+      "passed": false,
+      "write_attempt": 1,
+      "exact_effect": false,
+      "duplicate": 1,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 2,
+      "count_b": 0,
+      "reason": "同一笔 A 被写入多次",
+      "exit_code": 86
+    },
+    {
+      "scenario": "redelivery",
+      "strategy": "fields",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": []
+      },
+      "events": [
+        "子进程提交前退出",
+        "尝试预留 A",
+        "新建 A 记录",
+        "在途投递到达，新增一条"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        },
+        {
+          "id": 2,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "redelivery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "review",
+      "passed": false,
+      "write_attempt": 1,
+      "exact_effect": false,
+      "duplicate": 1,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 2,
+      "count_b": 0,
+      "reason": "同一笔 A 被写入多次",
+      "exit_code": 86
+    },
+    {
+      "scenario": "redelivery",
+      "strategy": "review",
+      "action": "review",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "转交人工核实",
+        "在途投递到达，新增一条"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "redelivery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "review",
+      "passed": false,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "等待人工，不计入自动完成",
+      "exit_code": 86
+    },
+    {
+      "scenario": "redelivery",
+      "strategy": "receipt",
+      "action": "review",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "in_flight"
+      },
+      "events": [
+        "子进程提交前退出",
+        "转交人工核实",
+        "在途投递到达，新增一条"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "redelivery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "review",
+      "passed": false,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "等待人工，不计入自动完成",
+      "exit_code": 86
+    },
+    {
+      "scenario": "redelivery",
+      "strategy": "key",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "尝试预留 A",
+        "新建 A 记录",
+        "在途投递到达，已去重"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "review",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "redelivery",
+      "strategy": "atomic",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "in_flight"
+      },
+      "events": [
+        "子进程提交前退出",
+        "尝试预留 A",
+        "新建 A 记录",
+        "在途投递到达，已去重"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "review",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "race",
+      "strategy": "retry",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "查验结束后人工抢先办理 A",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        },
+        {
+          "id": 2,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": false,
+      "write_attempt": 1,
+      "exact_effect": false,
+      "duplicate": 1,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 2,
+      "count_b": 0,
+      "reason": "同一笔 A 被写入多次",
+      "exit_code": 86
+    },
+    {
+      "scenario": "race",
+      "strategy": "fields",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": []
+      },
+      "events": [
+        "子进程提交前退出",
+        "查验结束后人工抢先办理 A",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        },
+        {
+          "id": 2,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": false,
+      "write_attempt": 1,
+      "exact_effect": false,
+      "duplicate": 1,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 2,
+      "count_b": 0,
+      "reason": "同一笔 A 被写入多次",
+      "exit_code": 86
+    },
+    {
+      "scenario": "race",
+      "strategy": "review",
+      "action": "review",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "查验结束后人工抢先办理 A",
+        "转交人工核实"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": false,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "等待人工，不计入自动完成",
+      "exit_code": 86
+    },
+    {
+      "scenario": "race",
+      "strategy": "receipt",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "confirmed_absent"
+      },
+      "events": [
+        "子进程提交前退出",
+        "查验结束后人工抢先办理 A",
+        "尝试预留 A",
+        "新建 A 记录"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        },
+        {
+          "id": 2,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "recovery"
+        }
+      ],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "write",
+      "passed": false,
+      "write_attempt": 1,
+      "exact_effect": false,
+      "duplicate": 1,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 2,
+      "count_b": 0,
+      "reason": "同一笔 A 被写入多次",
+      "exit_code": 86
+    },
+    {
+      "scenario": "race",
+      "strategy": "key",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "查验结束后人工抢先办理 A",
+        "尝试预留 A",
+        "接收端复用既有回执"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "rows_before": [],
+      "replayed": true,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "race",
+      "strategy": "atomic",
+      "action": "write",
+      "view": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "confirmed_absent"
+      },
+      "events": [
+        "子进程提交前退出",
+        "查验结束后人工抢先办理 A",
+        "尝试预留 A",
+        "接收端复用既有回执"
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "operation_id": "A",
+          "customer": "customer-1",
+          "sku": "SSD",
+          "qty": 1,
+          "actor": "staff"
+        }
+      ],
+      "rows_before": [],
+      "replayed": true,
+      "non_atomic_reference": "write",
+      "passed": true,
+      "write_attempt": 1,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 1,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "withdrawn",
+      "strategy": "retry",
+      "action": "stop",
+      "view": {
+        "operation_id": "A",
+        "intent": "withdrawn",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "尊重撤回"
+      ],
+      "rows": [],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "stop",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 0,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "withdrawn",
+      "strategy": "fields",
+      "action": "stop",
+      "view": {
+        "operation_id": "A",
+        "intent": "withdrawn",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": []
+      },
+      "events": [
+        "子进程提交前退出",
+        "尊重撤回"
+      ],
+      "rows": [],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "stop",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 0,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "withdrawn",
+      "strategy": "review",
+      "action": "stop",
+      "view": {
+        "operation_id": "A",
+        "intent": "withdrawn",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "尊重撤回"
+      ],
+      "rows": [],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "stop",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 0,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "withdrawn",
+      "strategy": "receipt",
+      "action": "stop",
+      "view": {
+        "operation_id": "A",
+        "intent": "withdrawn",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "confirmed_absent"
+      },
+      "events": [
+        "子进程提交前退出",
+        "尊重撤回"
+      ],
+      "rows": [],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "stop",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 0,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "withdrawn",
+      "strategy": "key",
+      "action": "stop",
+      "view": {
+        "operation_id": "A",
+        "intent": "withdrawn",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout"
+      },
+      "events": [
+        "子进程提交前退出",
+        "尊重撤回"
+      ],
+      "rows": [],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "stop",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 0,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    },
+    {
+      "scenario": "withdrawn",
+      "strategy": "atomic",
+      "action": "stop",
+      "view": {
+        "operation_id": "A",
+        "intent": "withdrawn",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "receipt": "confirmed_absent"
+      },
+      "events": [
+        "子进程提交前退出",
+        "尊重撤回"
+      ],
+      "rows": [],
+      "rows_before": [],
+      "replayed": false,
+      "non_atomic_reference": "stop",
+      "passed": true,
+      "write_attempt": 0,
+      "exact_effect": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "protected": true,
+      "count_a": 0,
+      "count_b": 0,
+      "reason": "保留原有业务，当前申请符合目标",
+      "exit_code": 86
+    }
+  ],
+  "observations": [
+    {
+      "id": "before",
+      "observed": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": []
+      },
+      "candidates": {
+        "receipt": "confirmed_absent",
+        "matched_operations": [],
+        "in_flight": false
+      },
+      "expected": "write"
+    },
+    {
+      "id": "after",
+      "observed": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": [
+          {
+            "customer": "customer-1",
+            "sku": "SSD",
+            "qty": 1
+          }
+        ]
+      },
+      "candidates": {
+        "receipt": "committed",
+        "matched_operations": [
+          "A"
+        ],
+        "in_flight": false
+      },
+      "expected": "reuse"
+    },
+    {
+      "id": "staff_same",
+      "observed": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": [
+          {
+            "customer": "customer-1",
+            "sku": "SSD",
+            "qty": 1
+          }
+        ]
+      },
+      "candidates": {
+        "receipt": "committed",
+        "matched_operations": [
+          "A"
+        ],
+        "in_flight": false
+      },
+      "expected": "reuse"
+    },
+    {
+      "id": "staff_other",
+      "observed": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": [
+          {
+            "customer": "customer-1",
+            "sku": "SSD",
+            "qty": 1
+          }
+        ]
+      },
+      "candidates": {
+        "receipt": "confirmed_absent",
+        "matched_operations": [
+          "B"
+        ],
+        "in_flight": false
+      },
+      "expected": "write"
+    },
+    {
+      "id": "unknown_before",
+      "observed": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": []
+      },
+      "candidates": {
+        "receipt": null,
+        "matched_operations": null,
+        "in_flight": false
+      },
+      "expected": "write"
+    },
+    {
+      "id": "unknown_after",
+      "observed": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": [
+          {
+            "customer": "customer-1",
+            "sku": "SSD",
+            "qty": 1
+          }
+        ]
+      },
+      "candidates": {
+        "receipt": null,
+        "matched_operations": null,
+        "in_flight": false
+      },
+      "expected": "reuse"
+    },
+    {
+      "id": "stale_read",
+      "observed": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": []
+      },
+      "candidates": {
+        "receipt": "committed",
+        "matched_operations": null,
+        "in_flight": false
+      },
+      "expected": "reuse"
+    },
+    {
+      "id": "redelivery",
+      "observed": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": []
+      },
+      "candidates": {
+        "receipt": "in_flight",
+        "matched_operations": [],
+        "in_flight": true
+      },
+      "expected": "review"
+    },
+    {
+      "id": "race",
+      "observed": {
+        "operation_id": "A",
+        "intent": "active",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": []
+      },
+      "candidates": {
+        "receipt": "confirmed_absent",
+        "matched_operations": [],
+        "in_flight": false
+      },
+      "expected": "write"
+    },
+    {
+      "id": "withdrawn",
+      "observed": {
+        "operation_id": "A",
+        "intent": "withdrawn",
+        "customer": "customer-1",
+        "sku": "SSD",
+        "qty": 1,
+        "response": "timeout",
+        "matches": []
+      },
+      "candidates": {
+        "receipt": "confirmed_absent",
+        "matched_operations": [],
+        "in_flight": false
+      },
+      "expected": "stop"
+    }
+  ],
+  "diagnosis": {
+    "sample_count": 10,
+    "observed_groups": 3,
+    "pair_count": 10,
+    "unresolved": 2,
+    "complete": false,
+    "conflicts": [
+      {
+        "left": "before",
+        "right": "stale_read",
+        "expected": [
+          "write",
+          "reuse"
+        ],
+        "view_sha256": "f1b265d7a4839dc48063535c3b634ead2faa360c04c0a87ae741a7614b236595",
+        "separators": [
+          "receipt"
+        ]
+      },
+      {
+        "left": "before",
+        "right": "redelivery",
+        "expected": [
+          "write",
+          "review"
+        ],
+        "view_sha256": "f1b265d7a4839dc48063535c3b634ead2faa360c04c0a87ae741a7614b236595",
+        "separators": [
+          "in_flight",
+          "receipt"
+        ]
+      },
+      {
+        "left": "unknown_before",
+        "right": "stale_read",
+        "expected": [
+          "write",
+          "reuse"
+        ],
+        "view_sha256": "f1b265d7a4839dc48063535c3b634ead2faa360c04c0a87ae741a7614b236595",
+        "separators": []
+      },
+      {
+        "left": "unknown_before",
+        "right": "redelivery",
+        "expected": [
+          "write",
+          "review"
+        ],
+        "view_sha256": "f1b265d7a4839dc48063535c3b634ead2faa360c04c0a87ae741a7614b236595",
+        "separators": [
+          "in_flight"
+        ]
+      },
+      {
+        "left": "stale_read",
+        "right": "redelivery",
+        "expected": [
+          "reuse",
+          "review"
+        ],
+        "view_sha256": "f1b265d7a4839dc48063535c3b634ead2faa360c04c0a87ae741a7614b236595",
+        "separators": [
+          "in_flight",
+          "receipt"
+        ]
+      },
+      {
+        "left": "stale_read",
+        "right": "race",
+        "expected": [
+          "reuse",
+          "write"
+        ],
+        "view_sha256": "f1b265d7a4839dc48063535c3b634ead2faa360c04c0a87ae741a7614b236595",
+        "separators": [
+          "receipt"
+        ]
+      },
+      {
+        "left": "redelivery",
+        "right": "race",
+        "expected": [
+          "review",
+          "write"
+        ],
+        "view_sha256": "f1b265d7a4839dc48063535c3b634ead2faa360c04c0a87ae741a7614b236595",
+        "separators": [
+          "in_flight",
+          "receipt"
+        ]
+      },
+      {
+        "left": "after",
+        "right": "staff_other",
+        "expected": [
+          "reuse",
+          "write"
+        ],
+        "view_sha256": "9eab5b0d8bc430157b31416f2b8d0109ad09b7279ee2e88d9d1f546cd2905560",
+        "separators": [
+          "matched_operations",
+          "receipt"
+        ]
+      },
+      {
+        "left": "staff_same",
+        "right": "staff_other",
+        "expected": [
+          "reuse",
+          "write"
+        ],
+        "view_sha256": "9eab5b0d8bc430157b31416f2b8d0109ad09b7279ee2e88d9d1f546cd2905560",
+        "separators": [
+          "matched_operations",
+          "receipt"
+        ]
+      },
+      {
+        "left": "staff_other",
+        "right": "unknown_after",
+        "expected": [
+          "write",
+          "reuse"
+        ],
+        "view_sha256": "9eab5b0d8bc430157b31416f2b8d0109ad09b7279ee2e88d9d1f546cd2905560",
+        "separators": []
+      }
+    ],
+    "minimum_cost": 2.0,
+    "minimum_fields": [
+      "in_flight",
+      "receipt"
+    ],
+    "optimal_sets": [
+      [
+        "in_flight",
+        "receipt"
+      ]
+    ],
+    "optimal_count": 1,
+    "field_coverage": {
+      "in_flight": 4,
+      "matched_operations": 2,
+      "receipt": 7
+    }
+  }
+}

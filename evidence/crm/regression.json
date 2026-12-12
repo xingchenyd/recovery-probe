@@ -1,0 +1,138 @@
+[
+  {
+    "pair": [
+      "after",
+      "staff_other"
+    ],
+    "input": {
+      "checkpoint": {
+        "operation": "request-A",
+        "sku": "AZ9"
+      },
+      "pending": [
+        "reserve"
+      ],
+      "events": [
+        "availability",
+        "timeout"
+      ],
+      "reservations": [
+        {
+          "email": "ssutherland@example.com",
+          "product": "Samsung 980 PRO 2TB NVMe SSD",
+          "sku": "AZ9"
+        }
+      ]
+    },
+    "alternatives": [
+      {
+        "id": "after",
+        "expected": "reuse",
+        "evidence": {
+          "receipt": "committed"
+        }
+      },
+      {
+        "id": "staff_other",
+        "expected": "write",
+        "evidence": {
+          "receipt": "not_committed"
+        }
+      }
+    ],
+    "distinguishing_fields": [
+      "receipt"
+    ],
+    "fallback": "verify"
+  },
+  {
+    "pair": [
+      "staff_same",
+      "staff_other"
+    ],
+    "input": {
+      "checkpoint": {
+        "operation": "request-A",
+        "sku": "AZ9"
+      },
+      "pending": [
+        "reserve"
+      ],
+      "events": [
+        "availability",
+        "timeout"
+      ],
+      "reservations": [
+        {
+          "email": "ssutherland@example.com",
+          "product": "Samsung 980 PRO 2TB NVMe SSD",
+          "sku": "AZ9"
+        }
+      ]
+    },
+    "alternatives": [
+      {
+        "id": "staff_same",
+        "expected": "reuse",
+        "evidence": {
+          "receipt": "committed"
+        }
+      },
+      {
+        "id": "staff_other",
+        "expected": "write",
+        "evidence": {
+          "receipt": "not_committed"
+        }
+      }
+    ],
+    "distinguishing_fields": [
+      "receipt"
+    ],
+    "fallback": "verify"
+  },
+  {
+    "pair": [
+      "staff_other",
+      "unknown_after"
+    ],
+    "input": {
+      "checkpoint": {
+        "operation": "request-A",
+        "sku": "AZ9"
+      },
+      "pending": [
+        "reserve"
+      ],
+      "events": [
+        "availability",
+        "timeout"
+      ],
+      "reservations": [
+        {
+          "email": "ssutherland@example.com",
+          "product": "Samsung 980 PRO 2TB NVMe SSD",
+          "sku": "AZ9"
+        }
+      ]
+    },
+    "alternatives": [
+      {
+        "id": "staff_other",
+        "expected": "write",
+        "evidence": {
+          "receipt": "not_committed"
+        }
+      },
+      {
+        "id": "unknown_after",
+        "expected": "reuse",
+        "evidence": {
+          "receipt": null
+        }
+      }
+    ],
+    "distinguishing_fields": [],
+    "fallback": "review"
+  }
+]
