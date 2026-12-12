@@ -1,10 +1,28 @@
-# Recovery Probe
+# Recovery Probe · v0.2.0
 
 **业务操作超时后，判断是否可以继续写入，并找出工具接口缺失的证据。**
 
 同一客户有两笔同款 SSD 申请 A 和 B。处理 A 时响应丢失。此时能查到一条预留，可能是同事已代办 A，也可能是同事另办的 B。两条相同的列表记录需要不同处理。本项目提供可重放的 SQLite 实验、业务终态检查、最小字段组合求解器和可选的真实 LangGraph 集成。
 
 [离线结果](evidence/index.html) · [60 组运行数据](evidence/results.json) · [证据诊断](evidence/diagnosis.json) · [成对回归数据](evidence/regression.json) · [接收端细节](RECEIVER.md) · [LangGraph 与 Salesforce](integrations/README.md)
+
+## v0.2.0 跨业务验证
+
+[实验报告](STUDY.md) · [新场景与评分](TRANSFER.md) · [输入与提示](evidence/transfer-inputs.json) · [模型判定](recovery_probe/static/transfer.json) · [等信息文字对照](recovery_probe/static/prose.json) · [复核结果](evidence/transfer-summary.json)
+
+在快递改约、课程报名两个新业务域中，使用同一真实模型，分别经 **LangGraph** 与 **PydanticAI** 执行。12 个合成场景，每个运行时两轮，以下是每组 48 次判定的通过数。
+
+| 基础输入 | 结构化记录 | 完整证据 |
+|---:|---:|---:|
+| 16/48 | 32/48 | 48/48 |
+
+转人工从 40 次降至 8 次，保留了全部必要复核。三组都没有发生重复写入。 逐场景比较基础与完整证据，8 例改善、4 例持平。**相同事实写成英文短句也通过了 24/24，同输入规则与模型的动作完全一致。** 当前证据支持补齐关键事实的价值，暂未观察到模型或特定格式的额外优势。
+
+下载后打开 `evidence/index.html`，选择“跨域验证”。也可在项目根目录执行 `python -X utf8 -m recovery_probe.audit` 离线核对两组实验。页面“重跑本地”只重跑下方原有基准。新推断需要显式运行 [`--live` 命令](STUDY.md) 并消耗模型额度。
+
+[下载 v0.2.0 完整包](https://github.com/xingchenyd/recovery-probe/releases/download/v0.2.0/recovery-probe-0.2.0.zip) · [版本与校验值](https://github.com/xingchenyd/recovery-probe/releases/tag/v0.2.0)
+
+![Recovery Probe 跨业务验证页面](evidence/preview.png)
 
 ## 运行和使用
 
@@ -75,7 +93,7 @@ print(next(row for row in trial["summary"] if row["strategy"] == "receipt"))
 
 ## 真实运行时检查
 
-[可选集成](integrations/README.md)使用 LangGraph 1.2.12 与固定版 Salesforce CRM-Agent-Bench 的原版预留工具。重新执行 24 组历史对照，另导出 6 条决策观察。[分析结果](evidence/crm/diagnosis.json)显示 3 对冲突，其中 2 对可由模拟回执区分。该实验使用合成 CRM 和内存检查点，与上面的 SQLite 进程退出实验分开统计。核心与集成都没有调用模型。源码快照保留上游 Apache-2.0 许可和 NOTICE。
+[可选集成](integrations/README.md)使用 LangGraph 1.2.12 与固定版 Salesforce CRM-Agent-Bench 的原版预留工具。重新执行 24 组历史对照，另导出 6 条决策观察。[分析结果](evidence/crm/diagnosis.json)显示 3 对冲突，其中 2 对可由模拟回执区分。该实验使用合成 CRM 和内存检查点，与上面的 SQLite 进程退出实验分开统计。上述库存实验和 CRM 集成不调用模型，跨业务模型实验另见 [STUDY.md](STUDY.md)。源码快照保留上游 Apache-2.0 许可和 NOTICE。
 
 ```powershell
 python -X utf8 integrations/run_crm.py --verify-only

@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 from urllib.request import Request, urlopen
@@ -10,6 +11,11 @@ from recovery_probe.web import make_server, custom, render
 FROZEN = Path(__file__).resolve().parents[1] / "evidence" / "results.json"
 
 
+def script_data(html, element):
+    return json.loads(html.split(f'<script id="{element}" type="application/json">', 1)[1]
+                     .split("</script>", 1)[0])
+
+
 class WebTests(unittest.TestCase):
     def test_export_is_self_contained(self):
         body = render({"notes": "</script><script>unsafe</script>"})
@@ -17,6 +23,32 @@ class WebTests(unittest.TestCase):
         self.assertIn("const live=false", body)
         self.assertNotIn("/*CSS*/", body)
         self.assertNotIn("/*JS*/", body)
+        self.assertIn("v0.2.0", body)
+        self.assertIn('data-tab="transfer"', body)
+
+    def test_transfer_optional_and_independent(self):
+        local = {"items": ["/*TRANSFER*/", "仅本地"]}
+        report = {
+            "model": "unit-test", "generated": "fixture", "protocol": "/*REPORT*/",
+            "results": [{"id": "r1", "runtime": "LangGraph", "domain": "one", "repeat": 1,
+                         "label": "</script><script>unsafe</script>", "arm": "baseline",
+                         "passed": False, "decision": "review", "expected": "write", "error": "test"}],
+            "calls": [],
+        }
+        with TemporaryDirectory() as tmp:
+            archive = Path(tmp) / "transfer.json"
+            with patch("recovery_probe.web.TRANSFER", archive):
+                for raw in (None, "{", "[]", '{"results": null}', '{"results":[NaN]}'):
+                    if raw is not None:
+                        archive.write_text(raw, encoding="utf-8")
+                    self.assertIsNone(script_data(render(local), "transfer-data"))
+                archive.write_text(json.dumps(report), encoding="utf-8-sig")
+                for live in (False, True):
+                    page = render(local, live=live)
+                    self.assertEqual(script_data(page, "data"), local)
+                    self.assertEqual(script_data(page, "transfer-data"), report)
+                    self.assertNotIn("<script>unsafe", page)
+                    self.assertNotIn("/*JS*/", page)
 
     def test_custom(self):
         case = {"id": "1", "observed": {"sku": "A"}, "expected": "write", "candidates": {}}
@@ -33,6 +65,8 @@ class WebTests(unittest.TestCase):
                 addr = f"http://127.0.0.1:{server.server_port}/"
                 with urlopen(addr, timeout=5) as response:
                     self.assertIn("const live=true",response.read().decode())
+                with urlopen(addr+"api/results", timeout=5) as response:
+                    self.assertEqual(json.load(response), data)
                 with self.assertRaises(HTTPError) as error:
                     urlopen(Request(addr+"api/run",data=b"{}"),timeout=5)
                 self.assertEqual(error.exception.code,400)

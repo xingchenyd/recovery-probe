@@ -4,11 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "recovery-probe"
-version = "0.1.0"
+version = "0.2.0"
 description = "Probe ambiguous business effects in agent recovery"
 requires-python = ">=3.11"
 readme = "README.md"
 dependencies = []
+
+[project.optional-dependencies]
+study = ["langgraph==1.2.12", "pydantic-ai-slim==2.81.0"]
 
 [project.scripts]
 recovery-probe = "recovery_probe.__main__:entry"

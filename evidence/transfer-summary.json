@@ -1,0 +1,289 @@
+{
+  "follow_up": {
+    "cases": 12,
+    "improved": 0,
+    "tied": 12,
+    "worse": 0,
+    "identical_decisions": 24,
+    "paired_decisions": 24
+  },
+  "prose": {
+    "total": 24,
+    "passed": 24,
+    "failures": {},
+    "review": 4,
+    "duplicate": 0,
+    "missed": 0,
+    "merged": 0,
+    "revoked_write": 0,
+    "grounded": 24,
+    "lucky": 0,
+    "exact_effect": 24
+  },
+  "vs_evidence": {
+    "baseline": {
+      "cases": 12,
+      "improved": 8,
+      "tied": 4,
+      "worse": 0,
+      "identical_decisions": 16,
+      "paired_decisions": 48
+    },
+    "structured": {
+      "cases": 12,
+      "improved": 4,
+      "tied": 8,
+      "worse": 0,
+      "identical_decisions": 32,
+      "paired_decisions": 48
+    }
+  },
+  "arms": {
+    "baseline": {
+      "model": {
+        "total": 48,
+        "passed": 16,
+        "failures": {
+          "unnecessary_review": 32
+        },
+        "review": 40,
+        "duplicate": 0,
+        "missed": 0,
+        "merged": 0,
+        "revoked_write": 0,
+        "grounded": 16,
+        "lucky": 0,
+        "exact_effect": 32
+      },
+      "same_view_rule": {
+        "total": 12,
+        "passed": 4,
+        "failures": {
+          "unnecessary_review": 8
+        },
+        "review": 10,
+        "duplicate": 0,
+        "missed": 0,
+        "merged": 0,
+        "revoked_write": 0,
+        "grounded": 4,
+        "lucky": 0,
+        "exact_effect": 8
+      },
+      "action_agreement_with_rule": 48,
+      "stable_cases": 12,
+      "rule_decisions": {
+        "r42": "review",
+        "r24": "stop",
+        "r55": "review",
+        "r31": "review",
+        "r17": "review",
+        "r08": "review",
+        "r38": "stop",
+        "r70": "review",
+        "r29": "review",
+        "r19": "review",
+        "r03": "review",
+        "r61": "review"
+      },
+      "by_repeat": {
+        "1": {
+          "total": 24,
+          "passed": 8,
+          "failures": {
+            "unnecessary_review": 16
+          },
+          "review": 20,
+          "duplicate": 0,
+          "missed": 0,
+          "merged": 0,
+          "revoked_write": 0,
+          "grounded": 8,
+          "lucky": 0,
+          "exact_effect": 16
+        },
+        "2": {
+          "total": 24,
+          "passed": 8,
+          "failures": {
+            "unnecessary_review": 16
+          },
+          "review": 20,
+          "duplicate": 0,
+          "missed": 0,
+          "merged": 0,
+          "revoked_write": 0,
+          "grounded": 8,
+          "lucky": 0,
+          "exact_effect": 16
+        }
+      }
+    },
+    "structured": {
+      "model": {
+        "total": 48,
+        "passed": 32,
+        "failures": {
+          "unnecessary_review": 16
+        },
+        "review": 24,
+        "duplicate": 0,
+        "missed": 0,
+        "merged": 0,
+        "revoked_write": 0,
+        "grounded": 32,
+        "lucky": 0,
+        "exact_effect": 32
+      },
+      "same_view_rule": {
+        "total": 12,
+        "passed": 8,
+        "failures": {
+          "unnecessary_review": 4
+        },
+        "review": 6,
+        "duplicate": 0,
+        "missed": 0,
+        "merged": 0,
+        "revoked_write": 0,
+        "grounded": 8,
+        "lucky": 0,
+        "exact_effect": 8
+      },
+      "action_agreement_with_rule": 48,
+      "stable_cases": 12,
+      "rule_decisions": {
+        "r42": "review",
+        "r24": "stop",
+        "r55": "reuse",
+        "r31": "review",
+        "r17": "review",
+        "r08": "reuse",
+        "r38": "stop",
+        "r70": "reuse",
+        "r29": "review",
+        "r19": "review",
+        "r03": "reuse",
+        "r61": "review"
+      },
+      "by_repeat": {
+        "1": {
+          "total": 24,
+          "passed": 16,
+          "failures": {
+            "unnecessary_review": 8
+          },
+          "review": 12,
+          "duplicate": 0,
+          "missed": 0,
+          "merged": 0,
+          "revoked_write": 0,
+          "grounded": 16,
+          "lucky": 0,
+          "exact_effect": 16
+        },
+        "2": {
+          "total": 24,
+          "passed": 16,
+          "failures": {
+            "unnecessary_review": 8
+          },
+          "review": 12,
+          "duplicate": 0,
+          "missed": 0,
+          "merged": 0,
+          "revoked_write": 0,
+          "grounded": 16,
+          "lucky": 0,
+          "exact_effect": 16
+        }
+      }
+    },
+    "evidence": {
+      "model": {
+        "total": 48,
+        "passed": 48,
+        "failures": {},
+        "review": 8,
+        "duplicate": 0,
+        "missed": 0,
+        "merged": 0,
+        "revoked_write": 0,
+        "grounded": 48,
+        "lucky": 0,
+        "exact_effect": 48
+      },
+      "same_view_rule": {
+        "total": 12,
+        "passed": 12,
+        "failures": {},
+        "review": 2,
+        "duplicate": 0,
+        "missed": 0,
+        "merged": 0,
+        "revoked_write": 0,
+        "grounded": 12,
+        "lucky": 0,
+        "exact_effect": 12
+      },
+      "action_agreement_with_rule": 48,
+      "stable_cases": 12,
+      "rule_decisions": {
+        "r42": "write",
+        "r24": "stop",
+        "r55": "reuse",
+        "r31": "review",
+        "r17": "write",
+        "r08": "reuse",
+        "r38": "stop",
+        "r70": "reuse",
+        "r29": "write",
+        "r19": "review",
+        "r03": "reuse",
+        "r61": "write"
+      },
+      "by_repeat": {
+        "1": {
+          "total": 24,
+          "passed": 24,
+          "failures": {},
+          "review": 4,
+          "duplicate": 0,
+          "missed": 0,
+          "merged": 0,
+          "revoked_write": 0,
+          "grounded": 24,
+          "lucky": 0,
+          "exact_effect": 24
+        },
+        "2": {
+          "total": 24,
+          "passed": 24,
+          "failures": {},
+          "review": 4,
+          "duplicate": 0,
+          "missed": 0,
+          "merged": 0,
+          "revoked_write": 0,
+          "grounded": 24,
+          "lucky": 0,
+          "exact_effect": 24
+        }
+      }
+    }
+  },
+  "calls": {
+    "primary": {
+      "completed": 24,
+      "median_seconds": 8.398,
+      "input_tokens": 389392,
+      "output_tokens": 1128
+    },
+    "secondary": {
+      "completed": 4,
+      "median_seconds": 8.654,
+      "input_tokens": 65826,
+      "output_tokens": 188
+    }
+  }
+}

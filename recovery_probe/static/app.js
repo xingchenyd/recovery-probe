@@ -11,7 +11,7 @@ const arrow='<div class="arrow">→</div>';
 const json=v=>esc(JSON.stringify(v,null,2));
 const line=(a,b)=>'<div class="line"><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>';
 const detail=(label,value)=>'<details><summary>'+label+'</summary><pre>'+json(value)+'</pre></details>';
-const table=(head,body,cls='')=>'<div class="overflow"><table class="'+cls+'"><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const table=(head,body,cls='')=>'<div class="overflow"><table class="'+cls+'"><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map((cell,i)=>cls==='tr-pairs'||cls==='tr-details'?'<td data-title="'+esc(head[i])+'"><div>'+cell+'</div></td>':'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 const labels={reuse:'复用',write:'写入',review:'转人工',stop:'停止',run:'执行',cancel:'已撤销',skip:'跳过'};
 function message(value=''){el('note').hidden=!value;el('note').textContent=value}
 function saveJSON(payload,name){
@@ -22,12 +22,19 @@ async function post(path,body={}){
   const response=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-Experiment':'local'},body:JSON.stringify(body)});
   const payload=await response.json();if(!response.ok)throw Error(payload.error||'运行失败');return payload
 }
+const introText=document.querySelector('.intro p').textContent;
 function draw(){
   const n=data.scenarios.length,m=data.strategies.length;
   el('stats').innerHTML=[[n,'测试场景'],[m,'对照策略'],[data.results.length,'独立重放']].map(([x,k])=>'<div><b>'+x+'</b><small>'+k+'</small></div>').join('');
   el('howmany').textContent=String(n).padStart(2,'0');
-  for(const name of ['trace','matrix','custom'])el(name).hidden=name!==tab;
+  for(const name of ['trace','matrix','custom','transfer'])el(name).hidden=name!==tab;
+  document.querySelector('.intro p').textContent=tab==='transfer'
+    ? '查看改约与报名两类任务中，补充回执后哪些决策发生变化。' : introText;
+  document.querySelector('footer').hidden=tab==='transfer';
+  el('download').hidden=tab==='transfer'&&!transferView.available;
+  el('mode').textContent=tab==='transfer'?'冻结结果':live?'本地运行':'离线报告';
   document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);b.setAttribute('aria-pressed',b.dataset.tab===tab)});
+  if(tab==='transfer'){transferView.draw();return}
   if(tab==='matrix'){drawMatrix();return}
   if(tab==='custom'){drawCustom();return}
   const r=getRow(scenario,strategy),s=getCase(scenario);
@@ -59,12 +66,11 @@ document.addEventListener('click',e=>{
   message();draw();
   if(d.pair)el('cases').querySelector('.on').scrollIntoView({block:'nearest',inline:'center'})
 });
-el('mode').textContent=live?'本地运行':'离线报告';
-el('download').onclick=()=>saveJSON(data,'recovery-results');
+el('download').onclick=()=>tab==='transfer'?transferView.download('recovery-transfer'):saveJSON(data,'recovery-results');
 el('rerun').hidden=!live;
 el('rerun').onclick=async()=>{
-  const b=el('rerun');b.disabled=true;message('正在从初始状态重新执行全部用例…');
-  try{data=await post('run');draw();message('重跑完成，共 '+data.results.length+' 组。已更新页面及可下载的数据。')}
+  const b=el('rerun');b.disabled=true;message('正在重跑本地无模型实验…');
+  try{data=await post('run');draw();message('本地重跑完成，共 '+data.results.length+' 组。跨域验证保持原有冻结结果。')}
   catch(e){message('重跑失败 · '+e.message)}finally{b.disabled=false}
 };
 const columns=[['duplicate','重复写入'],['missed','漏办'],['merged','误合并'],['review','转人工'],['write_attempt','重试请求']];

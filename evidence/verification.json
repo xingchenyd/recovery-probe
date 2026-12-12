@@ -1,10 +1,11 @@
 {
+  "project": "recovery-probe",
+  "version": "0.2.0",
   "platform": "Windows",
   "python": "3.13.9",
-  "project": "recovery-probe",
   "tests": {
     "core": {
-      "count": 23,
+      "count": 36,
       "tests": [
         "test_bounds_and_label_guard",
         "test_cheap_combination_vs_expensive_receipt",
@@ -26,9 +27,22 @@
         "test_same_timeout_two_durable_outcomes",
         "test_simultaneous_payloads_claim_one_id",
         "test_sqlite_backup_preserves_mode_and_isolates_replay",
+        "test_balanced_and_anonymous",
+        "test_matched_information",
+        "test_offline_rejects_drift_and_incomplete_runs",
+        "test_pairs_require_matching_targets",
+        "test_partial_extra_or_wrong_type",
+        "test_course_seats_and_isolation",
+        "test_delivery_duplicate_and_queued_notifications",
+        "test_evidence_changes_grounding_without_changing_oracle",
+        "test_malformed_decisions_and_withdrawals",
+        "test_public_scenarios_and_arms",
+        "test_reference_uses_only_projection_and_grader_is_independent",
+        "test_same_view_needs_opposite_action",
         "test_custom",
         "test_export_is_self_contained",
-        "test_http"
+        "test_http",
+        "test_transfer_optional_and_independent"
       ]
     },
     "lg": {
@@ -43,26 +57,32 @@
       ]
     }
   },
+  "replay": {
+    "study": true,
+    "prose": true,
+    "engines": [
+      "LangGraph",
+      "PydanticAI"
+    ]
+  },
   "browser": {
-    "name": "Edge",
-    "mode": "headless",
-    "viewports": [
-      [
-        1380,
-        900
-      ],
-      [
-        390,
-        844
-      ]
+    "name": "Chrome",
+    "headless": true,
+    "modes": [
+      "local",
+      "offline"
+    ],
+    "widths": [
+      1280,
+      390
     ],
     "checks": [
-      "local rerun",
-      "json equals frozen data",
-      "strategy matrix",
-      "custom form",
-      "offline report",
-      "no page overflow at 390px"
+      "8 filter states",
+      "paired results",
+      "prose control",
+      "both JSON downloads",
+      "no horizontal overflow",
+      "no JS errors"
     ]
   }
 }

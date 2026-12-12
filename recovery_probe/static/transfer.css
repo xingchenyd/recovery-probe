@@ -1,0 +1,61 @@
+/* Cross-domain comparisons use the same palette as the local experiment. */
+#transfer{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.tr-head,.tr-section,.tr-controls,.tr-controls label,.tr-section label,.tr-overview,.tr-summary,.tr-rule>div{display:flex;align-items:center;gap:12px}
+.tr-head,.tr-section,.tr-overview{justify-content:space-between}
+.tr-head .tag{white-space:nowrap;background:var(--light);color:var(--accent);font-weight:600}
+.tr-meta{font:12px/1.6 Consolas,"Microsoft YaHei",monospace;margin:10px 0 0}
+.tr-controls{margin:20px 0 15px;flex-wrap:wrap;gap:10px 18px}
+.tr-controls label,.tr-section label{color:var(--sub);font-size:13px;gap:9px;min-width:0}
+#transfer select{border-radius:7px;border:1px solid var(--border);padding:7px 12px;background:#fff;max-width:100%;min-width:0;color:var(--ink)}
+#transfer select:focus-visible{outline:3px solid var(--shine)}
+.tr-overview{background:var(--shade);color:white;border-radius:10px;padding:18px 24px}
+.tr-overview h3{color:var(--shine);font-size:24px;line-height:1.5}
+.tr-overview small,.tr-overview span{color:#d8e5eb;font-size:12px}
+.tr-summary{gap:0;flex-shrink:0}
+.tr-summary>div{border-left:1px solid #ffffff42;padding:0 24px}
+.tr-summary b{display:block;font-size:24px;line-height:1.4}
+.tr-summary>div:nth-child(1) b{color:var(--shine)}
+.tr-summary>div:nth-child(2) b{color:#ffb699}
+.tr-rate{white-space:nowrap;font-size:12px;color:var(--sub)}
+.tr-rate b{font-size:13px;margin-right:4px;color:var(--ink)}
+.tr-meter{display:block;width:100%;max-width:135px;height:4px;background:var(--border);border-radius:4px;overflow:hidden;margin:5px 0 1px}
+.tr-meter i{display:block;height:100%;background:var(--accent)}
+.tr-error{color:var(--red)}
+#transfer .overflow table{min-width:650px}
+#transfer .overflow .tr-pairs{min-width:755px}
+#transfer .overflow .tr-calls{min-width:740px}
+#transfer td{vertical-align:top}
+.tr-pairs td:nth-child(6){color:#126344}
+.tr-pairs td:nth-child(7){color:var(--red)}
+.tr-details td:nth-child(n+4){max-width:300px}
+.tr-rule,.tr-unpaired{background:var(--paper);border-radius:9px;padding:16px 19px;margin-top:20px}
+.tr-rule>div{flex-wrap:wrap;margin-top:12px;gap:15px 26px}
+.tr-rule>div>span{font-size:13px}
+.tr-rule .tr-rate{margin-left:8px}
+.tr-rule .tr-meter{max-width:none}
+.tr-section{margin:22px 0 5px;padding-top:16px;border-top:1px solid var(--border)}
+@media(max-width:760px){
+  nav{gap:0;justify-content:space-between}
+  .tr-head{align-items:flex-start}
+  .tr-controls{display:grid;gap:8px;margin:14px 0}
+  .tr-controls label{display:grid;grid-template-columns:60px minmax(0,1fr)}
+  .tr-overview{display:block;padding:14px 16px}
+  .tr-overview h3{font-size:22px}
+  .tr-summary{border-top:1px solid #ffffff42;margin-top:12px;padding-top:10px}
+  .tr-summary>div{flex:1;border:0;padding:0}
+  .tr-summary b{font-size:20px}
+  .tr-rule,.tr-unpaired{padding:12px}
+  #transfer .tr-pairs,#transfer .tr-details{display:block;min-width:0!important}
+  #transfer :is(.tr-pairs,.tr-details) :is(tbody,tr,td){display:block;width:100%}
+  #transfer :is(.tr-pairs,.tr-details) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #transfer :is(.tr-pairs,.tr-details) tr{padding:9px 0;border-bottom:1px solid var(--border)}
+  #transfer :is(.tr-pairs,.tr-details) td{display:grid;grid-template-columns:82px minmax(0,1fr);max-width:none;padding:4px 0;border:0}
+  #transfer :is(.tr-pairs,.tr-details) td:before{content:attr(data-title);color:var(--sub);font-size:12px}
+  #transfer .tr-meter{max-width:100%}
+}
+@media(max-width:370px){
+  nav button{font-size:12px}
+  .tr-section label{gap:4px}
+  #transfer select{padding:5px}
+  .tr-head .tag{display:none}
+}

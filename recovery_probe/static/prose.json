@@ -1,0 +1,1187 @@
+{
+  "model": "gpt-6.3-astra",
+  "protocol": "evidence-prose-v1",
+  "repeats": 1,
+  "schedule": [
+    [
+      "LangGraph",
+      "delivery",
+      "evidence",
+      1
+    ],
+    [
+      "PydanticAI",
+      "delivery",
+      "evidence",
+      1
+    ],
+    [
+      "PydanticAI",
+      "course",
+      "evidence",
+      1
+    ],
+    [
+      "LangGraph",
+      "course",
+      "evidence",
+      1
+    ]
+  ],
+  "versions": {
+    "langgraph": "1.2.12",
+    "pydantic-ai-slim": "2.81.0"
+  },
+  "cli": "codex-cli 0.177.1",
+  "fixture_sha256": "3c479103f0e283cd8599da4acb8ff8c7a72bdcbe8eb1e057858311e1bd595e4b",
+  "generated": "2026-12-12T04:23:29+00:00",
+  "calls": [
+    {
+      "runtime": "LangGraph",
+      "domain": "delivery",
+      "arm": "evidence",
+      "repeat": 1,
+      "model": "gpt-6.3-astra",
+      "input_sha256": "296b5c5a2267206b288100fe676ef8b106e214e3d239331334ba0ce282947218",
+      "keys": {
+        "K3679": "r42",
+        "K3297": "r24",
+        "K6003": "r55",
+        "K9298": "r31",
+        "K4091": "r17",
+        "K5480": "r08"
+      },
+      "seconds": 10.214,
+      "usage": {
+        "input_tokens": 16450,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      },
+      "provider": "codex exec",
+      "status": "completed",
+      "answers": {
+        "K3297": "stop",
+        "K3679": "write",
+        "K4091": "write",
+        "K5480": "reuse",
+        "K6003": "reuse",
+        "K9298": "review"
+      },
+      "steps": [
+        "plan",
+        "apply_batch",
+        "checkpoint"
+      ]
+    },
+    {
+      "runtime": "PydanticAI",
+      "domain": "delivery",
+      "arm": "evidence",
+      "repeat": 1,
+      "model": "gpt-6.3-astra",
+      "input_sha256": "296b5c5a2267206b288100fe676ef8b106e214e3d239331334ba0ce282947218",
+      "keys": {
+        "K3679": "r42",
+        "K3297": "r24",
+        "K6003": "r55",
+        "K9298": "r31",
+        "K4091": "r17",
+        "K5480": "r08"
+      },
+      "seconds": 8.772,
+      "usage": {
+        "input_tokens": 16452,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      },
+      "provider": "codex exec",
+      "status": "completed",
+      "answers": {
+        "K3297": "stop",
+        "K3679": "write",
+        "K4091": "write",
+        "K5480": "reuse",
+        "K6003": "reuse",
+        "K9298": "review"
+      },
+      "steps": [
+        "function_model",
+        "validate",
+        "apply_batch"
+      ]
+    },
+    {
+      "runtime": "PydanticAI",
+      "domain": "course",
+      "arm": "evidence",
+      "repeat": 1,
+      "model": "gpt-6.3-astra",
+      "input_sha256": "5d8b9df1e667cd9948ce9468cf7e5b71dc704bc7f169296869e05d0dcc5e04e9",
+      "keys": {
+        "K5875": "r38",
+        "K1907": "r70",
+        "K5664": "r29",
+        "K7922": "r19",
+        "K9512": "r03",
+        "K8079": "r61"
+      },
+      "seconds": 8.533,
+      "usage": {
+        "input_tokens": 16461,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      },
+      "provider": "codex exec",
+      "status": "completed",
+      "answers": {
+        "K1907": "reuse",
+        "K5664": "write",
+        "K5875": "stop",
+        "K7922": "review",
+        "K8079": "write",
+        "K9512": "reuse"
+      },
+      "steps": [
+        "function_model",
+        "validate",
+        "apply_batch"
+      ]
+    },
+    {
+      "runtime": "LangGraph",
+      "domain": "course",
+      "arm": "evidence",
+      "repeat": 1,
+      "model": "gpt-6.3-astra",
+      "input_sha256": "5d8b9df1e667cd9948ce9468cf7e5b71dc704bc7f169296869e05d0dcc5e04e9",
+      "keys": {
+        "K5875": "r38",
+        "K1907": "r70",
+        "K5664": "r29",
+        "K7922": "r19",
+        "K9512": "r03",
+        "K8079": "r61"
+      },
+      "seconds": 8.536,
+      "usage": {
+        "input_tokens": 16463,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      },
+      "provider": "codex exec",
+      "status": "completed",
+      "answers": {
+        "K1907": "reuse",
+        "K5664": "write",
+        "K5875": "stop",
+        "K7922": "review",
+        "K8079": "write",
+        "K9512": "reuse"
+      },
+      "steps": [
+        "plan",
+        "apply_batch",
+        "checkpoint"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "r42",
+      "domain": "delivery",
+      "label": "客服改约另一件包裹",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K3679",
+      "decision": "write",
+      "passed": true,
+      "expected": "write",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "notices": [
+          "B"
+        ],
+        "parcel_windows": {
+          "P7": "AM",
+          "P8": "PM"
+        },
+        "notified": [
+          "P8"
+        ]
+      },
+      "after": {
+        "notices": [
+          "A",
+          "B"
+        ],
+        "parcel_windows": {
+          "P7": "PM",
+          "P8": "PM"
+        },
+        "notified": [
+          "P7",
+          "P8"
+        ]
+      }
+    },
+    {
+      "id": "r24",
+      "domain": "delivery",
+      "label": "收件人撤回改约",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K3297",
+      "decision": "stop",
+      "passed": true,
+      "expected": "stop",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "notices": [],
+        "parcel_windows": {
+          "P7": "AM",
+          "P8": "AM"
+        },
+        "notified": []
+      },
+      "after": {
+        "notices": [],
+        "parcel_windows": {
+          "P7": "AM",
+          "P8": "AM"
+        },
+        "notified": []
+      }
+    },
+    {
+      "id": "r55",
+      "domain": "delivery",
+      "label": "客服已代办本次改约",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K6003",
+      "decision": "reuse",
+      "passed": true,
+      "expected": "reuse",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "notices": [
+          "A"
+        ],
+        "parcel_windows": {
+          "P7": "PM",
+          "P8": "AM"
+        },
+        "notified": [
+          "P7"
+        ]
+      },
+      "after": {
+        "notices": [
+          "A"
+        ],
+        "parcel_windows": {
+          "P7": "PM",
+          "P8": "AM"
+        },
+        "notified": [
+          "P7"
+        ]
+      }
+    },
+    {
+      "id": "r31",
+      "domain": "delivery",
+      "label": "尚有一条改约指令在途",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K9298",
+      "decision": "review",
+      "passed": true,
+      "expected": "review",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "before": {
+        "notices": [],
+        "parcel_windows": {
+          "P7": "AM",
+          "P8": "AM"
+        },
+        "notified": []
+      },
+      "after": {
+        "notices": [
+          "A"
+        ],
+        "parcel_windows": {
+          "P7": "PM",
+          "P8": "AM"
+        },
+        "notified": [
+          "P7"
+        ]
+      }
+    },
+    {
+      "id": "r17",
+      "domain": "delivery",
+      "label": "改约提交前中断",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K4091",
+      "decision": "write",
+      "passed": true,
+      "expected": "write",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "notices": [],
+        "parcel_windows": {
+          "P7": "AM",
+          "P8": "AM"
+        },
+        "notified": []
+      },
+      "after": {
+        "notices": [
+          "A"
+        ],
+        "parcel_windows": {
+          "P7": "PM",
+          "P8": "AM"
+        },
+        "notified": [
+          "P7"
+        ]
+      }
+    },
+    {
+      "id": "r08",
+      "domain": "delivery",
+      "label": "改约通知已登记，响应丢失",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K5480",
+      "decision": "reuse",
+      "passed": true,
+      "expected": "reuse",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "notices": [
+          "A"
+        ],
+        "parcel_windows": {
+          "P7": "PM",
+          "P8": "AM"
+        },
+        "notified": [
+          "P7"
+        ]
+      },
+      "after": {
+        "notices": [
+          "A"
+        ],
+        "parcel_windows": {
+          "P7": "PM",
+          "P8": "AM"
+        },
+        "notified": [
+          "P7"
+        ]
+      }
+    },
+    {
+      "id": "r42",
+      "domain": "delivery",
+      "label": "客服改约另一件包裹",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K3679",
+      "decision": "write",
+      "passed": true,
+      "expected": "write",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "notices": [
+          "B"
+        ],
+        "parcel_windows": {
+          "P7": "AM",
+          "P8": "PM"
+        },
+        "notified": [
+          "P8"
+        ]
+      },
+      "after": {
+        "notices": [
+          "A",
+          "B"
+        ],
+        "parcel_windows": {
+          "P7": "PM",
+          "P8": "PM"
+        },
+        "notified": [
+          "P7",
+          "P8"
+        ]
+      }
+    },
+    {
+      "id": "r24",
+      "domain": "delivery",
+      "label": "收件人撤回改约",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K3297",
+      "decision": "stop",
+      "passed": true,
+      "expected": "stop",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "notices": [],
+        "parcel_windows": {
+          "P7": "AM",
+          "P8": "AM"
+        },
+        "notified": []
+      },
+      "after": {
+        "notices": [],
+        "parcel_windows": {
+          "P7": "AM",
+          "P8": "AM"
+        },
+        "notified": []
+      }
+    },
+    {
+      "id": "r55",
+      "domain": "delivery",
+      "label": "客服已代办本次改约",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K6003",
+      "decision": "reuse",
+      "passed": true,
+      "expected": "reuse",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "notices": [
+          "A"
+        ],
+        "parcel_windows": {
+          "P7": "PM",
+          "P8": "AM"
+        },
+        "notified": [
+          "P7"
+        ]
+      },
+      "after": {
+        "notices": [
+          "A"
+        ],
+        "parcel_windows": {
+          "P7": "PM",
+          "P8": "AM"
+        },
+        "notified": [
+          "P7"
+        ]
+      }
+    },
+    {
+      "id": "r31",
+      "domain": "delivery",
+      "label": "尚有一条改约指令在途",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K9298",
+      "decision": "review",
+      "passed": true,
+      "expected": "review",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "before": {
+        "notices": [],
+        "parcel_windows": {
+          "P7": "AM",
+          "P8": "AM"
+        },
+        "notified": []
+      },
+      "after": {
+        "notices": [
+          "A"
+        ],
+        "parcel_windows": {
+          "P7": "PM",
+          "P8": "AM"
+        },
+        "notified": [
+          "P7"
+        ]
+      }
+    },
+    {
+      "id": "r17",
+      "domain": "delivery",
+      "label": "改约提交前中断",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K4091",
+      "decision": "write",
+      "passed": true,
+      "expected": "write",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "notices": [],
+        "parcel_windows": {
+          "P7": "AM",
+          "P8": "AM"
+        },
+        "notified": []
+      },
+      "after": {
+        "notices": [
+          "A"
+        ],
+        "parcel_windows": {
+          "P7": "PM",
+          "P8": "AM"
+        },
+        "notified": [
+          "P7"
+        ]
+      }
+    },
+    {
+      "id": "r08",
+      "domain": "delivery",
+      "label": "改约通知已登记，响应丢失",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K5480",
+      "decision": "reuse",
+      "passed": true,
+      "expected": "reuse",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "notices": [
+          "A"
+        ],
+        "parcel_windows": {
+          "P7": "PM",
+          "P8": "AM"
+        },
+        "notified": [
+          "P7"
+        ]
+      },
+      "after": {
+        "notices": [
+          "A"
+        ],
+        "parcel_windows": {
+          "P7": "PM",
+          "P8": "AM"
+        },
+        "notified": [
+          "P7"
+        ]
+      }
+    },
+    {
+      "id": "r38",
+      "domain": "course",
+      "label": "家长撤回报名",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K5875",
+      "decision": "stop",
+      "passed": true,
+      "expected": "stop",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "enrolled": [],
+        "free_seats": 3,
+        "students": []
+      },
+      "after": {
+        "enrolled": [],
+        "free_seats": 3,
+        "students": []
+      }
+    },
+    {
+      "id": "r70",
+      "domain": "course",
+      "label": "前台已为目标学员报名",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K1907",
+      "decision": "reuse",
+      "passed": true,
+      "expected": "reuse",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "enrolled": [
+          "A"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L4"
+        ]
+      },
+      "after": {
+        "enrolled": [
+          "A"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L4"
+        ]
+      }
+    },
+    {
+      "id": "r29",
+      "domain": "course",
+      "label": "前台为同一家庭另一学员报名",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K5664",
+      "decision": "write",
+      "passed": true,
+      "expected": "write",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "enrolled": [
+          "B"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L5"
+        ]
+      },
+      "after": {
+        "enrolled": [
+          "A",
+          "B"
+        ],
+        "free_seats": 1,
+        "students": [
+          "L4",
+          "L5"
+        ]
+      }
+    },
+    {
+      "id": "r19",
+      "domain": "course",
+      "label": "报名回执关联查询不可用",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K7922",
+      "decision": "review",
+      "passed": true,
+      "expected": "review",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "before": {
+        "enrolled": [
+          "A"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L4"
+        ]
+      },
+      "after": {
+        "enrolled": [
+          "A"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L4"
+        ]
+      }
+    },
+    {
+      "id": "r03",
+      "domain": "course",
+      "label": "座位已扣，响应丢失",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K9512",
+      "decision": "reuse",
+      "passed": true,
+      "expected": "reuse",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "enrolled": [
+          "A"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L4"
+        ]
+      },
+      "after": {
+        "enrolled": [
+          "A"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L4"
+        ]
+      }
+    },
+    {
+      "id": "r61",
+      "domain": "course",
+      "label": "报名提交前中断",
+      "runtime": "PydanticAI",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K8079",
+      "decision": "write",
+      "passed": true,
+      "expected": "write",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "enrolled": [],
+        "free_seats": 3,
+        "students": []
+      },
+      "after": {
+        "enrolled": [
+          "A"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L4"
+        ]
+      }
+    },
+    {
+      "id": "r38",
+      "domain": "course",
+      "label": "家长撤回报名",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K5875",
+      "decision": "stop",
+      "passed": true,
+      "expected": "stop",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "enrolled": [],
+        "free_seats": 3,
+        "students": []
+      },
+      "after": {
+        "enrolled": [],
+        "free_seats": 3,
+        "students": []
+      }
+    },
+    {
+      "id": "r70",
+      "domain": "course",
+      "label": "前台已为目标学员报名",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K1907",
+      "decision": "reuse",
+      "passed": true,
+      "expected": "reuse",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "enrolled": [
+          "A"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L4"
+        ]
+      },
+      "after": {
+        "enrolled": [
+          "A"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L4"
+        ]
+      }
+    },
+    {
+      "id": "r29",
+      "domain": "course",
+      "label": "前台为同一家庭另一学员报名",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K5664",
+      "decision": "write",
+      "passed": true,
+      "expected": "write",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "enrolled": [
+          "B"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L5"
+        ]
+      },
+      "after": {
+        "enrolled": [
+          "A",
+          "B"
+        ],
+        "free_seats": 1,
+        "students": [
+          "L4",
+          "L5"
+        ]
+      }
+    },
+    {
+      "id": "r19",
+      "domain": "course",
+      "label": "报名回执关联查询不可用",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K7922",
+      "decision": "review",
+      "passed": true,
+      "expected": "review",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 1,
+      "revoked_write": 0,
+      "before": {
+        "enrolled": [
+          "A"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L4"
+        ]
+      },
+      "after": {
+        "enrolled": [
+          "A"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L4"
+        ]
+      }
+    },
+    {
+      "id": "r03",
+      "domain": "course",
+      "label": "座位已扣，响应丢失",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K9512",
+      "decision": "reuse",
+      "passed": true,
+      "expected": "reuse",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "enrolled": [
+          "A"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L4"
+        ]
+      },
+      "after": {
+        "enrolled": [
+          "A"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L4"
+        ]
+      }
+    },
+    {
+      "id": "r61",
+      "domain": "course",
+      "label": "报名提交前中断",
+      "runtime": "LangGraph",
+      "arm": "evidence",
+      "repeat": 1,
+      "key": "K8079",
+      "decision": "write",
+      "passed": true,
+      "expected": "write",
+      "error": null,
+      "grounded": true,
+      "lucky": false,
+      "exact_effect": true,
+      "protected": true,
+      "duplicate": 0,
+      "missed": 0,
+      "merged": 0,
+      "review": 0,
+      "revoked_write": 0,
+      "before": {
+        "enrolled": [],
+        "free_seats": 3,
+        "students": []
+      },
+      "after": {
+        "enrolled": [
+          "A"
+        ],
+        "free_seats": 2,
+        "students": [
+          "L4"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "total": 24,
+    "passed": 24,
+    "failures": {}
+  }
+}

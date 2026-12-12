@@ -205,7 +205,7 @@ def run_benchmark(path=None, *, policy: Callable = decide):
                    for k in ("passed", "duplicate", "missed", "merged", "review", "revoked_write",
                              "write_attempt", "replayed")}
         summary.append({"strategy": name, "total": len(group), **metrics})
-    return {"version": "0.1.0", "engine": "SQLite", "child_exits": len(snapshots), "model_calls": 0,
+    return {"version": "0.2.0", "engine": "SQLite", "child_exits": len(snapshots), "model_calls": 0,
             "scenarios": [{"id": c.id, "label": c.label, "description": c.description,
                            "boundary": c.boundary} for c in CASES],
             "strategies": [{"id": k, "label": label, "receiver": mode, "description": desc}

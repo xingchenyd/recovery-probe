@@ -12,12 +12,40 @@ PORT = 8841
 NAME = "Recovery Probe"
 
 
+TRANSFER = ASSETS / "transfer.json"
+
+
+def frozen_transfer(path=None):
+    """Keep the optional model snapshot separate from the local replay result."""
+    try:
+        raw = json.loads((path or TRANSFER).read_text(encoding="utf-8-sig"))
+        if not isinstance(raw, dict) or not isinstance(raw.get("results"), list):
+            return None
+        if not isinstance(raw.get("calls", []), list):
+            return None
+        json.dumps(raw, allow_nan=False)
+        return raw
+    except (OSError, ValueError, RecursionError):
+        return None
+
+
 def render(data, live=False):
     def source(name):
         return (ASSETS / name).read_text(encoding="utf-8")
-    page = source("index.html").replace("/*CSS*/", source("style.css")).replace("/*JS*/", source("app.js"))
-    content = json.dumps(data, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
-    return page.replace("@LIVE@", "true" if live else "false").replace("/*REPORT*/", content)
+
+    def encode(obj):
+        return json.dumps(obj, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
+
+    css = source("style.css") + "\n" + source("transfer.css")
+    js = source("transfer.js") + "\n" + source("app.js")
+    page = source("index.html").replace("/*CSS*/", css).replace("/*JS*/", js)
+    page = page.replace("@LIVE@", "true" if live else "false")
+    # Substitute placeholders once so an identical string in either payload stays literal.
+    left, right = page.split("/*REPORT*/", 1)
+    between, end = right.split("/*TRANSFER*/", 1)
+    control = frozen_transfer(ASSETS / "prose.json")
+    return (left + encode(data) + between + encode(frozen_transfer())
+            + end.replace("/*PROSE*/", encode(control)))
 
 
 def custom(body):
