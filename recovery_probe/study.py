@@ -14,6 +14,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from . import transfer as fixture
+from .prose import describe
 from .runtimes import (ENGINES, digest, execute, live_codex, make_prompt,
                        offline_environment, validate_keys)
 
@@ -22,15 +23,20 @@ DOMAINS = tuple(dict.fromkeys(c["domain"] for c in fixture.cases()))
 MODEL = "gpt-6.3-astra"
 FROZEN = Path(__file__).with_name("static") / "transfer.json"
 PROTOCOL = "paired-transfer-v1"
+PROSE = "evidence-prose-v1"
 RECOVERY = "arm" in inspect.signature(fixture.grade).parameters
 
 
-def batch(domain, arm, repeat):
+def batch(domain, arm, repeat, *, prose=False):
     rows = [c for c in fixture.cases() if c["domain"] == domain]
     rng = random.Random(f"{PROTOCOL}|{domain}|{repeat}")
     rng.shuffle(rows)
     mapping = {f"K{n}":c for c, n in zip(rows, rng.sample(range(1000,9999), len(rows)))}
     views = {k:fixture.observe(c["id"], arm) for k,c in mapping.items()}
+    if prose:
+        if arm != "evidence":
+            raise ValueError("The prose control requires full evidence")
+        views = {key:describe(view) for key,view in views.items()}
     return mapping, views, make_prompt(fixture.ACTION_GUIDE, views)
 
 
@@ -55,8 +61,8 @@ def rule_control():
     return out
 
 
-def cell(runtime, domain, arm, repeat, model, *, receipt=None, via_engine=True):
-    mapping, views, prompt = batch(domain, arm, repeat)
+def cell(runtime, domain, arm, repeat, model, *, receipt=None, via_engine=True, prose=False):
+    mapping, views, prompt = batch(domain, arm, repeat, prose=prose)
     payload = dict(runtime=runtime, domain=domain, arm=arm, repeat=repeat, model=model,
                    input_sha256=digest(prompt), keys={k:c["id"] for k,c in mapping.items()})
     if receipt is not None and any(receipt.get(k)!=v for k,v in payload.items()):
@@ -87,11 +93,13 @@ def cell(runtime, domain, arm, repeat, model, *, receipt=None, via_engine=True):
     return {"call":payload,"rows":rows}
 
 
-def design(repeats):
+def design(repeats, prose=False):
     # Interleave domains, runtime order and arm order. Same opaque keys in a paired block.
     for rep in range(1, repeats+1):
         for i, domain in enumerate(DOMAINS):
             for arm in (ARMS if (rep+i)%2 else ARMS[::-1]):
+                if prose and arm != "evidence":
+                    continue
                 for runtime in (ENGINES if (rep+i)%2 else ENGINES[::-1]):
                     yield runtime, domain, arm, rep
 
@@ -134,12 +142,12 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def live(out, model=MODEL, repeats=2, workers=1):
+def live(out, model=MODEL, repeats=2, workers=1, prose=False):
     if (out/"transfer.json").exists():
         raise ValueError("Choose a new run folder")
     out.mkdir(parents=True,exist_ok=True)
-    schedule = list(design(repeats))
-    manifest = {"model":model, "protocol":PROTOCOL, "repeats":repeats,
+    schedule = list(design(repeats, prose))
+    manifest = {"model":model, "protocol":PROSE if prose else PROTOCOL, "repeats":repeats,
                 "schedule":schedule, "versions":{k:version(k) for k in ("langgraph","pydantic-ai-slim")},
                 "cli":subprocess.check_output(["codex","--version"],text=True).strip(),
                 "fixture_sha256":digest(Path(fixture.__file__).read_text(encoding="utf-8"))}
@@ -152,13 +160,13 @@ def live(out, model=MODEL, repeats=2, workers=1):
         case = out / f"{runtime}-{domain}-{arm}-{rep}.json"
         if case.exists():
             cached = read(case)
-            if cached != cell(*job,model,receipt=cached["call"],via_engine=False):
+            if cached != cell(*job,model,receipt=cached["call"],via_engine=False,prose=prose):
                 raise ValueError("Invalid batch on resume")
             return cached
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
         try:
-            result = cell(*job, model)
+            result = cell(*job, model, prose=prose)
             save(case,result)
             print("completed", *job, result["call"]["seconds"], flush=True)
             return result
@@ -168,17 +176,20 @@ def live(out, model=MODEL, repeats=2, workers=1):
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         runs = list(pool.map(run_one,schedule))
-    rows = [r for result in runs for r in result["rows"]] + rule_control()
+    rows = [r for result in runs for r in result["rows"]]
+    if not prose:
+        rows.extend(rule_control())
     report = {**manifest, "generated":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-              "calls":[r["call"] for r in runs],"results":rows,"summary":summarize(rows)}
+              "calls":[r["call"] for r in runs],"results":rows,"summary":count(rows) if prose else summarize(rows)}
     save(out/"transfer.json", report)
     return report
 
 
 def verify(report, engines=False):
-    if report["protocol"] != PROTOCOL or report["repeats"] not in range(1,11):
+    if report["protocol"] not in (PROTOCOL, PROSE) or report["repeats"] not in range(1,11):
         raise ValueError("Unknown study protocol")
-    expected = list(design(report["repeats"]))
+    prose = report["protocol"] == PROSE
+    expected = list(design(report["repeats"], prose))
     if digest(report["schedule"])!=digest(expected) or len(report["calls"])!=len(expected):
         raise ValueError("Incomplete run")
     if report["fixture_sha256"]!=digest(Path(fixture.__file__).read_text(encoding="utf-8")):
@@ -187,12 +198,13 @@ def verify(report, engines=False):
     for task, call in zip(expected, report["calls"]):
         if call["status"]!="completed" or call["provider"]!="codex exec":
             raise ValueError("Missing provider receipt")
-        result = cell(*task,report["model"],receipt=call,via_engine=engines)
+        result = cell(*task,report["model"],receipt=call,via_engine=engines,prose=prose)
         if result["call"]!=call:
             raise ValueError("Call mismatch")
         rows.extend(result["rows"])
-    rows.extend(rule_control())
-    if rows!=report["results"] or summarize(rows)!=report["summary"]:
+    if not prose:
+        rows.extend(rule_control())
+    if rows!=report["results"] or (count(rows) if prose else summarize(rows))!=report["summary"]:
         raise ValueError("Offline replay differed from published outcomes")
     return True
 
@@ -201,6 +213,7 @@ def main():
     offline_environment()
     parser=argparse.ArgumentParser(description="Fresh model calls require explicit --live")
     parser.add_argument("--live", type=Path, metavar="RUN_FOLDER")
+    parser.add_argument("--prose",action="store_true",help="With --live, render the same evidence as text")
     parser.add_argument("--report",type=Path,default=FROZEN)
     parser.add_argument("--engines",action="store_true",help="Route recorded decisions through both installed runtimes")
     parser.add_argument("--model",default=MODEL)
@@ -208,8 +221,10 @@ def main():
     parser.add_argument("--workers",type=int,choices=(1,2,3),default=1)
     args=parser.parse_args()
     if args.live is not None:
-        report=live(args.live,args.model,args.repeats,args.workers)
+        report=live(args.live,args.model,args.repeats,args.workers,args.prose)
     else:
+        if args.prose:
+            parser.error("--prose requires --live, use --report to verify an existing control")
         report=read(args.report)
         verify(report,args.engines)
         print("Offline replay matched. No new inference.")
